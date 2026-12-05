@@ -167,7 +167,7 @@ def test_checkpoint_loading_caching_and_segmenter(tmp_path: Path):
     clear_model_cache()
 
 
-def test_error_handling_for_invalid_inputs_and_checkpoints(tmp_path: Path):
+def test_error_handling_for_invalid_inputs_and_checkpoints(tmp_path: Path, monkeypatch):
     model = _DummyTorchUNet()
     valid_img = np.full((64, 64, 3), 255, dtype=np.uint8)
 
@@ -196,11 +196,24 @@ def test_error_handling_for_invalid_inputs_and_checkpoints(tmp_path: Path):
     with pytest.raises(InvalidCheckpointError):
         predict_floorplan(valid_img, checkpoint_path=corrupt_ckpt, model_cls=_DummyTorchUNet)
 
-    # Valid checkpoint but missing src.models.unet when model_cls is omitted
+    # Valid checkpoint whose state_dict does not match the real UNet -> InvalidCheckpointError
     valid_ckpt = tmp_path / "valid.pth"
     torch.save({"model_state_dict": model.state_dict(), "in_channels": 3, "num_classes": 1}, valid_ckpt)
+    with pytest.raises(InvalidCheckpointError):
+        predict_floorplan(valid_img, checkpoint_path=valid_ckpt, use_cache=False)
+
+    # Simulate src.models.unet being unavailable when model_cls is omitted
+    import importlib
+
+    predict_module = importlib.import_module("src.inference.predict")
+
+    def _raise_import_error():
+        raise ImportError("simulated missing src.models.unet")
+
+    monkeypatch.setattr(predict_module, "_try_import_unet", _raise_import_error)
     with pytest.raises(ModelArchitectureUnavailableError):
         predict_floorplan(valid_img, checkpoint_path=valid_ckpt, use_cache=False)
+    monkeypatch.undo()
 
     with pytest.raises(ValueError):
         predict_floorplan(valid_img, model=model, threshold=1.5)
