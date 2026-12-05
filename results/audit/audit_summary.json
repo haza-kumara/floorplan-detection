@@ -1,0 +1,2837 @@
+{
+  "counts": {
+    "x_total": 121,
+    "y_total": 121,
+    "matched_pairs": 121,
+    "x_only": [],
+    "y_only": [],
+    "unreadable": [],
+    "pairing_rule": "X '<id>.png' <-> Y '<id> (2).png'"
+  },
+  "dimensions_and_formats": {
+    "dimension_mismatches": [],
+    "width_min": 1027,
+    "width_max": 5671,
+    "width_median": 2480.0,
+    "height_min": 1229,
+    "height_max": 7383,
+    "height_median": 3508.0,
+    "x_modes": {
+      "L": 13,
+      "RGB": 91,
+      "RGBA": 17
+    },
+    "y_modes": {
+      "RGB": 121
+    },
+    "x_formats": {
+      "PNG": 117,
+      "JPEG": 4
+    },
+    "y_formats": {
+      "PNG": 121
+    },
+    "x_dtypes": {
+      "uint8": 121
+    },
+    "y_dtypes": {
+      "uint8": 121
+    },
+    "rgba_alpha_summary": {
+      "rgba_count": 17,
+      "all_fully_opaque": true
+    }
+  },
+  "color_and_mask_semantics": {
+    "unique_rgb_per_image_min": 538,
+    "unique_rgb_per_image_median": 1137.0,
+    "unique_rgb_per_image_max": 2363,
+    "canonical_palette_pixel_ratio": 0.99875,
+    "anti_aliasing_pixel_ratio": 0.00125,
+    "global_color_distribution_pct": {
+      "(0,0,0)": 86.5956,
+      "(0,142,142)": 5.7909,
+      "(255,142,70)": 4.8834,
+      "(175,216,248)": 1.5994,
+      "(246,189,15)": 0.51,
+      "(139,186,0)": 0.3057,
+      "(214,70,70)": 0.1895,
+      "anti_aliasing_other": 0.125,
+      "(142,70,142)": 0.0004
+    },
+    "dominant_fg_color_image_counts": {
+      "(0,142,142)": 59,
+      "(255,142,70)": 59,
+      "(246,189,15)": 1,
+      "(139,186,0)": 1,
+      "(214,70,70)": 1
+    },
+    "present_color_combination_counts": [
+      {
+        "colors": [
+          "(0,142,142)",
+          "(139,186,0)",
+          "(175,216,248)",
+          "(214,70,70)",
+          "(246,189,15)",
+          "(255,142,70)"
+        ],
+        "image_count": 59
+      },
+      {
+        "colors": [
+          "(0,142,142)",
+          "(139,186,0)",
+          "(175,216,248)",
+          "(246,189,15)",
+          "(255,142,70)"
+        ],
+        "image_count": 36
+      },
+      {
+        "colors": [
+          "(175,216,248)",
+          "(246,189,15)",
+          "(255,142,70)"
+        ],
+        "image_count": 15
+      },
+      {
+        "colors": [
+          "(139,186,0)",
+          "(175,216,248)",
+          "(246,189,15)",
+          "(255,142,70)"
+        ],
+        "image_count": 10
+      },
+      {
+        "colors": [
+          "(0,142,142)",
+          "(139,186,0)",
+          "(142,70,142)",
+          "(175,216,248)",
+          "(214,70,70)",
+          "(255,142,70)"
+        ],
+        "image_count": 1
+      }
+    ],
+    "wall_invariance": {
+      "wall_rgb": [
+        175,
+        216,
+        248
+      ],
+      "wall_present_in_images": 121,
+      "wall_pct_min": 0.2999,
+      "wall_pct_median": 2.506,
+      "wall_pct_max": 5.8143,
+      "wall_thickness_px_median": 27.28
+    },
+    "encoded_class_fractions": {
+      "binary_wall": {
+        "background_0": 0.983525,
+        "wall_1": 0.016475,
+        "recommended_bce_pos_weight": 59.7
+      },
+      "multiclass_3": {
+        "background_0": 0.865956,
+        "wall_1": 0.016475,
+        "interior_other_2": 0.117569
+      }
+    }
+  },
+  "duplicates_and_leakage": {
+    "exact_md5_duplicate_groups": [],
+    "near_duplicate_pairs_mad_lt_3": [
+      {
+        "sample_a": "5",
+        "sample_b": "6",
+        "mad_16x16": 0.9023
+      },
+      {
+        "sample_a": "100",
+        "sample_b": "101",
+        "mad_16x16": 1.8438
+      },
+      {
+        "sample_a": "101",
+        "sample_b": "102",
+        "mad_16x16": 2.3008
+      },
+      {
+        "sample_a": "102",
+        "sample_b": "106",
+        "mad_16x16": 2.5273
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "104",
+        "mad_16x16": 2.0352
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "108",
+        "mad_16x16": 2.5781
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "109",
+        "mad_16x16": 2.9453
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "110",
+        "mad_16x16": 1.332
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "111",
+        "mad_16x16": 2.2656
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "112",
+        "mad_16x16": 1.2734
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "113",
+        "mad_16x16": 2.0781
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "114",
+        "mad_16x16": 1.4062
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "115",
+        "mad_16x16": 2.2539
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "116",
+        "mad_16x16": 1.457
+      },
+      {
+        "sample_a": "103",
+        "sample_b": "117",
+        "mad_16x16": 2.1211
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "108",
+        "mad_16x16": 2.707
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "109",
+        "mad_16x16": 2.3008
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "110",
+        "mad_16x16": 2.2578
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "111",
+        "mad_16x16": 1.5352
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "112",
+        "mad_16x16": 1.9648
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "113",
+        "mad_16x16": 1.5898
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "114",
+        "mad_16x16": 2.0664
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "115",
+        "mad_16x16": 1.5547
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "116",
+        "mad_16x16": 1.9453
+      },
+      {
+        "sample_a": "104",
+        "sample_b": "117",
+        "mad_16x16": 1.4922
+      },
+      {
+        "sample_a": "105",
+        "sample_b": "106",
+        "mad_16x16": 1.8711
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "109",
+        "mad_16x16": 1.5234
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "110",
+        "mad_16x16": 2.3945
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "111",
+        "mad_16x16": 2.2578
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "112",
+        "mad_16x16": 2.1641
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "113",
+        "mad_16x16": 2.1328
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "114",
+        "mad_16x16": 1.8047
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "115",
+        "mad_16x16": 2.0664
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "116",
+        "mad_16x16": 2.0742
+      },
+      {
+        "sample_a": "108",
+        "sample_b": "117",
+        "mad_16x16": 2.2227
+      },
+      {
+        "sample_a": "109",
+        "sample_b": "110",
+        "mad_16x16": 2.8008
+      },
+      {
+        "sample_a": "109",
+        "sample_b": "111",
+        "mad_16x16": 1.7812
+      },
+      {
+        "sample_a": "109",
+        "sample_b": "112",
+        "mad_16x16": 2.4062
+      },
+      {
+        "sample_a": "109",
+        "sample_b": "113",
+        "mad_16x16": 1.6172
+      },
+      {
+        "sample_a": "109",
+        "sample_b": "114",
+        "mad_16x16": 2.1562
+      },
+      {
+        "sample_a": "109",
+        "sample_b": "115",
+        "mad_16x16": 1.4258
+      },
+      {
+        "sample_a": "109",
+        "sample_b": "116",
+        "mad_16x16": 2.293
+      },
+      {
+        "sample_a": "109",
+        "sample_b": "117",
+        "mad_16x16": 1.7305
+      },
+      {
+        "sample_a": "110",
+        "sample_b": "111",
+        "mad_16x16": 1.8711
+      },
+      {
+        "sample_a": "110",
+        "sample_b": "112",
+        "mad_16x16": 1.3086
+      },
+      {
+        "sample_a": "110",
+        "sample_b": "113",
+        "mad_16x16": 2.0039
+      },
+      {
+        "sample_a": "110",
+        "sample_b": "114",
+        "mad_16x16": 1.2773
+      },
+      {
+        "sample_a": "110",
+        "sample_b": "115",
+        "mad_16x16": 2.1484
+      },
+      {
+        "sample_a": "110",
+        "sample_b": "116",
+        "mad_16x16": 1.3047
+      },
+      {
+        "sample_a": "110",
+        "sample_b": "117",
+        "mad_16x16": 2.0703
+      },
+      {
+        "sample_a": "111",
+        "sample_b": "112",
+        "mad_16x16": 1.9375
+      },
+      {
+        "sample_a": "111",
+        "sample_b": "113",
+        "mad_16x16": 1.125
+      },
+      {
+        "sample_a": "111",
+        "sample_b": "114",
+        "mad_16x16": 1.9219
+      },
+      {
+        "sample_a": "111",
+        "sample_b": "115",
+        "mad_16x16": 1.1367
+      },
+      {
+        "sample_a": "111",
+        "sample_b": "116",
+        "mad_16x16": 1.9336
+      },
+      {
+        "sample_a": "111",
+        "sample_b": "117",
+        "mad_16x16": 1.3164
+      },
+      {
+        "sample_a": "112",
+        "sample_b": "113",
+        "mad_16x16": 1.3672
+      },
+      {
+        "sample_a": "112",
+        "sample_b": "114",
+        "mad_16x16": 0.7812
+      },
+      {
+        "sample_a": "112",
+        "sample_b": "115",
+        "mad_16x16": 1.5977
+      },
+      {
+        "sample_a": "112",
+        "sample_b": "116",
+        "mad_16x16": 0.9258
+      },
+      {
+        "sample_a": "112",
+        "sample_b": "117",
+        "mad_16x16": 1.6602
+      },
+      {
+        "sample_a": "113",
+        "sample_b": "114",
+        "mad_16x16": 1.4531
+      },
+      {
+        "sample_a": "113",
+        "sample_b": "115",
+        "mad_16x16": 0.6367
+      },
+      {
+        "sample_a": "113",
+        "sample_b": "116",
+        "mad_16x16": 1.582
+      },
+      {
+        "sample_a": "113",
+        "sample_b": "117",
+        "mad_16x16": 0.8398
+      },
+      {
+        "sample_a": "114",
+        "sample_b": "115",
+        "mad_16x16": 1.3398
+      },
+      {
+        "sample_a": "114",
+        "sample_b": "116",
+        "mad_16x16": 0.793
+      },
+      {
+        "sample_a": "114",
+        "sample_b": "117",
+        "mad_16x16": 1.543
+      },
+      {
+        "sample_a": "115",
+        "sample_b": "116",
+        "mad_16x16": 1.5625
+      },
+      {
+        "sample_a": "115",
+        "sample_b": "117",
+        "mad_16x16": 0.7031
+      },
+      {
+        "sample_a": "116",
+        "sample_b": "117",
+        "mad_16x16": 1.4141
+      }
+    ]
+  },
+  "validity_decision": {
+    "naive_fixed_rgb_multiclass_valid": false,
+    "reason": "Kaggle SVG-to-PNG conversion uses per-image FusionCharts palette indexing; large room regions shift between teal (0,142,142) in 59 images, orange (255,142,70) in 59 images, and yellow/green/red in 3 outlier images.",
+    "validated_supervised_modes": [
+      "binary_wall",
+      "multiclass_3"
+    ],
+    "recommended_primary_mode": "binary_wall",
+    "recommended_in_channels": 3,
+    "recommended_num_output_channels": 1
+  },
+  "per_image": [
+    {
+      "sample_id": "1",
+      "width": 1950,
+      "height": 1867,
+      "x_mode": "L",
+      "unique_rgb_count": 1522,
+      "canonical_pixel_ratio": 0.996044,
+      "wall_exact_pct": 3.4204,
+      "wall_encoded_pct": 3.6014,
+      "wall_thickness_px_est": 18.06,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "2",
+      "width": 1318,
+      "height": 1229,
+      "x_mode": "L",
+      "unique_rgb_count": 1416,
+      "canonical_pixel_ratio": 0.99368,
+      "wall_exact_pct": 3.359,
+      "wall_encoded_pct": 3.6246,
+      "wall_thickness_px_est": 12.38,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "3",
+      "width": 1298,
+      "height": 1506,
+      "x_mode": "L",
+      "unique_rgb_count": 1596,
+      "canonical_pixel_ratio": 0.993656,
+      "wall_exact_pct": 3.4471,
+      "wall_encoded_pct": 3.7008,
+      "wall_thickness_px_est": 13.4,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "4",
+      "width": 1027,
+      "height": 1369,
+      "x_mode": "L",
+      "unique_rgb_count": 809,
+      "canonical_pixel_ratio": 0.994591,
+      "wall_exact_pct": 3.9388,
+      "wall_encoded_pct": 4.2017,
+      "wall_thickness_px_est": 14.3,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "5",
+      "width": 1479,
+      "height": 1486,
+      "x_mode": "L",
+      "unique_rgb_count": 1204,
+      "canonical_pixel_ratio": 0.995541,
+      "wall_exact_pct": 3.4431,
+      "wall_encoded_pct": 3.6498,
+      "wall_thickness_px_est": 16.59,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "6",
+      "width": 2218,
+      "height": 2227,
+      "x_mode": "L",
+      "unique_rgb_count": 1730,
+      "canonical_pixel_ratio": 0.996763,
+      "wall_exact_pct": 3.4505,
+      "wall_encoded_pct": 3.5926,
+      "wall_thickness_px_est": 24.48,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "7",
+      "width": 1497,
+      "height": 1462,
+      "x_mode": "L",
+      "unique_rgb_count": 1551,
+      "canonical_pixel_ratio": 0.993603,
+      "wall_exact_pct": 5.5531,
+      "wall_encoded_pct": 5.8143,
+      "wall_thickness_px_est": 20.51,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "8",
+      "width": 1621,
+      "height": 1349,
+      "x_mode": "L",
+      "unique_rgb_count": 546,
+      "canonical_pixel_ratio": 0.996157,
+      "wall_exact_pct": 3.8709,
+      "wall_encoded_pct": 4.0695,
+      "wall_thickness_px_est": 23.23,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "9",
+      "width": 1943,
+      "height": 1987,
+      "x_mode": "L",
+      "unique_rgb_count": 2019,
+      "canonical_pixel_ratio": 0.994932,
+      "wall_exact_pct": 4.1668,
+      "wall_encoded_pct": 4.3985,
+      "wall_thickness_px_est": 20.03,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "10",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1158,
+      "canonical_pixel_ratio": 0.99776,
+      "wall_exact_pct": 2.6085,
+      "wall_encoded_pct": 2.7103,
+      "wall_thickness_px_est": 27.97,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "11",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1344,
+      "canonical_pixel_ratio": 0.997172,
+      "wall_exact_pct": 2.8466,
+      "wall_encoded_pct": 2.9461,
+      "wall_thickness_px_est": 24.31,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "12",
+      "width": 3508,
+      "height": 2479,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1167,
+      "canonical_pixel_ratio": 0.997152,
+      "wall_exact_pct": 2.9316,
+      "wall_encoded_pct": 3.0512,
+      "wall_thickness_px_est": 22.14,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "13",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1143,
+      "canonical_pixel_ratio": 0.997135,
+      "wall_exact_pct": 3.3978,
+      "wall_encoded_pct": 3.5362,
+      "wall_thickness_px_est": 26.68,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "14",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1323,
+      "canonical_pixel_ratio": 0.997625,
+      "wall_exact_pct": 2.9648,
+      "wall_encoded_pct": 3.0679,
+      "wall_thickness_px_est": 25.36,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "15",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1203,
+      "canonical_pixel_ratio": 0.998311,
+      "wall_exact_pct": 2.2088,
+      "wall_encoded_pct": 2.2764,
+      "wall_thickness_px_est": 29.27,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "16",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 759,
+      "canonical_pixel_ratio": 0.998245,
+      "wall_exact_pct": 2.3198,
+      "wall_encoded_pct": 2.4083,
+      "wall_thickness_px_est": 29.92,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "17",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1305,
+      "canonical_pixel_ratio": 0.997723,
+      "wall_exact_pct": 2.3474,
+      "wall_encoded_pct": 2.4395,
+      "wall_thickness_px_est": 24.57,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "18",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1741,
+      "canonical_pixel_ratio": 0.997592,
+      "wall_exact_pct": 2.2332,
+      "wall_encoded_pct": 2.3258,
+      "wall_thickness_px_est": 24.66,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "19",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1667,
+      "canonical_pixel_ratio": 0.997894,
+      "wall_exact_pct": 2.5526,
+      "wall_encoded_pct": 2.6437,
+      "wall_thickness_px_est": 26.32,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "20",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1756,
+      "canonical_pixel_ratio": 0.996634,
+      "wall_exact_pct": 3.3517,
+      "wall_encoded_pct": 3.4905,
+      "wall_thickness_px_est": 24.43,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "21",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1189,
+      "canonical_pixel_ratio": 0.997978,
+      "wall_exact_pct": 2.5565,
+      "wall_encoded_pct": 2.6323,
+      "wall_thickness_px_est": 25.73,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "22",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1329,
+      "canonical_pixel_ratio": 0.99767,
+      "wall_exact_pct": 2.5678,
+      "wall_encoded_pct": 2.662,
+      "wall_thickness_px_est": 24.47,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "23",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1021,
+      "canonical_pixel_ratio": 0.997923,
+      "wall_exact_pct": 2.6568,
+      "wall_encoded_pct": 2.7266,
+      "wall_thickness_px_est": 25.56,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "24",
+      "width": 3508,
+      "height": 2479,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1317,
+      "canonical_pixel_ratio": 0.997511,
+      "wall_exact_pct": 2.7257,
+      "wall_encoded_pct": 2.8217,
+      "wall_thickness_px_est": 24.78,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "25",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1183,
+      "canonical_pixel_ratio": 0.998537,
+      "wall_exact_pct": 1.7453,
+      "wall_encoded_pct": 1.8019,
+      "wall_thickness_px_est": 28.95,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "26",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1709,
+      "canonical_pixel_ratio": 0.997078,
+      "wall_exact_pct": 2.9051,
+      "wall_encoded_pct": 3.0056,
+      "wall_thickness_px_est": 23.66,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "27",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1136,
+      "canonical_pixel_ratio": 0.997683,
+      "wall_exact_pct": 2.4197,
+      "wall_encoded_pct": 2.506,
+      "wall_thickness_px_est": 23.64,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "28",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1166,
+      "canonical_pixel_ratio": 0.997301,
+      "wall_exact_pct": 2.9082,
+      "wall_encoded_pct": 3.011,
+      "wall_thickness_px_est": 24.42,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "29",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1678,
+      "canonical_pixel_ratio": 0.996794,
+      "wall_exact_pct": 3.5613,
+      "wall_encoded_pct": 3.6898,
+      "wall_thickness_px_est": 25.02,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "30",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1394,
+      "canonical_pixel_ratio": 0.996807,
+      "wall_exact_pct": 2.852,
+      "wall_encoded_pct": 2.9424,
+      "wall_thickness_px_est": 20.07,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "31",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1555,
+      "canonical_pixel_ratio": 0.997349,
+      "wall_exact_pct": 3.2855,
+      "wall_encoded_pct": 3.4035,
+      "wall_thickness_px_est": 26.19,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "32",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 992,
+      "canonical_pixel_ratio": 0.998491,
+      "wall_exact_pct": 2.0924,
+      "wall_encoded_pct": 2.1559,
+      "wall_thickness_px_est": 26.57,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "33",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1523,
+      "canonical_pixel_ratio": 0.997296,
+      "wall_exact_pct": 2.964,
+      "wall_encoded_pct": 3.0527,
+      "wall_thickness_px_est": 25.42,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "34",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1290,
+      "canonical_pixel_ratio": 0.998127,
+      "wall_exact_pct": 2.2482,
+      "wall_encoded_pct": 2.3196,
+      "wall_thickness_px_est": 23.8,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "35",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1524,
+      "canonical_pixel_ratio": 0.998179,
+      "wall_exact_pct": 2.2327,
+      "wall_encoded_pct": 2.3119,
+      "wall_thickness_px_est": 24.15,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "36",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1500,
+      "canonical_pixel_ratio": 0.997332,
+      "wall_exact_pct": 2.3087,
+      "wall_encoded_pct": 2.3973,
+      "wall_thickness_px_est": 21.18,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "37",
+      "width": 3508,
+      "height": 2479,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1348,
+      "canonical_pixel_ratio": 0.997532,
+      "wall_exact_pct": 2.4798,
+      "wall_encoded_pct": 2.5784,
+      "wall_thickness_px_est": 25.25,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "38",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1099,
+      "canonical_pixel_ratio": 0.997469,
+      "wall_exact_pct": 2.6584,
+      "wall_encoded_pct": 2.7669,
+      "wall_thickness_px_est": 22.47,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "39",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1300,
+      "canonical_pixel_ratio": 0.997909,
+      "wall_exact_pct": 2.538,
+      "wall_encoded_pct": 2.603,
+      "wall_thickness_px_est": 22.13,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "40",
+      "width": 3508,
+      "height": 2479,
+      "x_mode": "RGB",
+      "unique_rgb_count": 2363,
+      "canonical_pixel_ratio": 0.996592,
+      "wall_exact_pct": 3.6059,
+      "wall_encoded_pct": 3.7582,
+      "wall_thickness_px_est": 30.15,
+      "dominant_fg_rgb": "(246,189,15)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "41",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1203,
+      "canonical_pixel_ratio": 0.997532,
+      "wall_exact_pct": 2.59,
+      "wall_encoded_pct": 2.6867,
+      "wall_thickness_px_est": 23.24,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "42",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 729,
+      "canonical_pixel_ratio": 0.998367,
+      "wall_exact_pct": 1.8103,
+      "wall_encoded_pct": 1.8617,
+      "wall_thickness_px_est": 22.47,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "43",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 813,
+      "canonical_pixel_ratio": 0.998265,
+      "wall_exact_pct": 2.3883,
+      "wall_encoded_pct": 2.456,
+      "wall_thickness_px_est": 25.96,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "44",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1398,
+      "canonical_pixel_ratio": 0.997086,
+      "wall_exact_pct": 2.9169,
+      "wall_encoded_pct": 3.007,
+      "wall_thickness_px_est": 21.63,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "45",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 935,
+      "canonical_pixel_ratio": 0.997377,
+      "wall_exact_pct": 2.8013,
+      "wall_encoded_pct": 2.8975,
+      "wall_thickness_px_est": 23.7,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "46",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 959,
+      "canonical_pixel_ratio": 0.997391,
+      "wall_exact_pct": 2.6623,
+      "wall_encoded_pct": 2.7576,
+      "wall_thickness_px_est": 22.88,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "47",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 879,
+      "canonical_pixel_ratio": 0.998034,
+      "wall_exact_pct": 2.3779,
+      "wall_encoded_pct": 2.4328,
+      "wall_thickness_px_est": 26.2,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "48",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1330,
+      "canonical_pixel_ratio": 0.998276,
+      "wall_exact_pct": 2.069,
+      "wall_encoded_pct": 2.1253,
+      "wall_thickness_px_est": 22.69,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "49",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1407,
+      "canonical_pixel_ratio": 0.997978,
+      "wall_exact_pct": 2.7737,
+      "wall_encoded_pct": 2.8501,
+      "wall_thickness_px_est": 26.01,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "50",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1202,
+      "canonical_pixel_ratio": 0.997327,
+      "wall_exact_pct": 3.1569,
+      "wall_encoded_pct": 3.2442,
+      "wall_thickness_px_est": 23.19,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "51",
+      "width": 3508,
+      "height": 2479,
+      "x_mode": "RGB",
+      "unique_rgb_count": 966,
+      "canonical_pixel_ratio": 0.998801,
+      "wall_exact_pct": 1.964,
+      "wall_encoded_pct": 2.0004,
+      "wall_thickness_px_est": 27.08,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "52",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1007,
+      "canonical_pixel_ratio": 0.998326,
+      "wall_exact_pct": 2.2502,
+      "wall_encoded_pct": 2.3111,
+      "wall_thickness_px_est": 27.33,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "53",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1221,
+      "canonical_pixel_ratio": 0.998183,
+      "wall_exact_pct": 2.3822,
+      "wall_encoded_pct": 2.4493,
+      "wall_thickness_px_est": 26.26,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "54",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1523,
+      "canonical_pixel_ratio": 0.99799,
+      "wall_exact_pct": 2.3689,
+      "wall_encoded_pct": 2.4379,
+      "wall_thickness_px_est": 28.27,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "55",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1256,
+      "canonical_pixel_ratio": 0.998796,
+      "wall_exact_pct": 2.0166,
+      "wall_encoded_pct": 2.0442,
+      "wall_thickness_px_est": 33.91,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "56",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 818,
+      "canonical_pixel_ratio": 0.998443,
+      "wall_exact_pct": 1.7429,
+      "wall_encoded_pct": 1.7986,
+      "wall_thickness_px_est": 30.99,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "57",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1264,
+      "canonical_pixel_ratio": 0.998457,
+      "wall_exact_pct": 2.0108,
+      "wall_encoded_pct": 2.0522,
+      "wall_thickness_px_est": 29.49,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "58",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1002,
+      "canonical_pixel_ratio": 0.998191,
+      "wall_exact_pct": 2.6288,
+      "wall_encoded_pct": 2.6871,
+      "wall_thickness_px_est": 28.56,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "59",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1117,
+      "canonical_pixel_ratio": 0.99837,
+      "wall_exact_pct": 2.5351,
+      "wall_encoded_pct": 2.5813,
+      "wall_thickness_px_est": 27.56,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "60",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1404,
+      "canonical_pixel_ratio": 0.997706,
+      "wall_exact_pct": 2.985,
+      "wall_encoded_pct": 3.0541,
+      "wall_thickness_px_est": 28.93,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "61",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1216,
+      "canonical_pixel_ratio": 0.998268,
+      "wall_exact_pct": 2.3774,
+      "wall_encoded_pct": 2.4351,
+      "wall_thickness_px_est": 27.83,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "62",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 859,
+      "canonical_pixel_ratio": 0.998684,
+      "wall_exact_pct": 2.1835,
+      "wall_encoded_pct": 2.23,
+      "wall_thickness_px_est": 30.28,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "63",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1343,
+      "canonical_pixel_ratio": 0.998474,
+      "wall_exact_pct": 1.9714,
+      "wall_encoded_pct": 2.0413,
+      "wall_thickness_px_est": 28.26,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "64",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 741,
+      "canonical_pixel_ratio": 0.998503,
+      "wall_exact_pct": 2.4938,
+      "wall_encoded_pct": 2.5462,
+      "wall_thickness_px_est": 29.58,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "65",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 981,
+      "canonical_pixel_ratio": 0.998477,
+      "wall_exact_pct": 2.6453,
+      "wall_encoded_pct": 2.7053,
+      "wall_thickness_px_est": 37.55,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "66",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1007,
+      "canonical_pixel_ratio": 0.998405,
+      "wall_exact_pct": 2.0876,
+      "wall_encoded_pct": 2.1558,
+      "wall_thickness_px_est": 27.22,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "67",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1012,
+      "canonical_pixel_ratio": 0.998556,
+      "wall_exact_pct": 2.1745,
+      "wall_encoded_pct": 2.2107,
+      "wall_thickness_px_est": 26.58,
+      "dominant_fg_rgb": "(139,186,0)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "68",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1193,
+      "canonical_pixel_ratio": 0.998022,
+      "wall_exact_pct": 2.3017,
+      "wall_encoded_pct": 2.3676,
+      "wall_thickness_px_est": 26.84,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "69",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1414,
+      "canonical_pixel_ratio": 0.997987,
+      "wall_exact_pct": 2.823,
+      "wall_encoded_pct": 2.8967,
+      "wall_thickness_px_est": 29.3,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "70",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 910,
+      "canonical_pixel_ratio": 0.997349,
+      "wall_exact_pct": 0.9872,
+      "wall_encoded_pct": 1.0146,
+      "wall_thickness_px_est": 38.68,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "71",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 908,
+      "canonical_pixel_ratio": 0.997824,
+      "wall_exact_pct": 2.7397,
+      "wall_encoded_pct": 2.8522,
+      "wall_thickness_px_est": 27.66,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "72",
+      "width": 3508,
+      "height": 2479,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1053,
+      "canonical_pixel_ratio": 0.997341,
+      "wall_exact_pct": 0.9236,
+      "wall_encoded_pct": 0.9483,
+      "wall_thickness_px_est": 38.38,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "73",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1127,
+      "canonical_pixel_ratio": 0.997714,
+      "wall_exact_pct": 2.7267,
+      "wall_encoded_pct": 2.8337,
+      "wall_thickness_px_est": 27.28,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "74",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1095,
+      "canonical_pixel_ratio": 0.997625,
+      "wall_exact_pct": 0.6225,
+      "wall_encoded_pct": 0.6419,
+      "wall_thickness_px_est": 35.93,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "75",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1231,
+      "canonical_pixel_ratio": 0.997111,
+      "wall_exact_pct": 3.0703,
+      "wall_encoded_pct": 3.1852,
+      "wall_thickness_px_est": 26.17,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "76",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1289,
+      "canonical_pixel_ratio": 0.997935,
+      "wall_exact_pct": 2.206,
+      "wall_encoded_pct": 2.2981,
+      "wall_thickness_px_est": 28.33,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "77",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1166,
+      "canonical_pixel_ratio": 0.997477,
+      "wall_exact_pct": 2.941,
+      "wall_encoded_pct": 3.0406,
+      "wall_thickness_px_est": 26.4,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "78",
+      "width": 3508,
+      "height": 2479,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1603,
+      "canonical_pixel_ratio": 0.997424,
+      "wall_exact_pct": 2.7553,
+      "wall_encoded_pct": 2.8607,
+      "wall_thickness_px_est": 24.84,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "79",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1290,
+      "canonical_pixel_ratio": 0.997801,
+      "wall_exact_pct": 2.7875,
+      "wall_encoded_pct": 2.868,
+      "wall_thickness_px_est": 25.78,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "80",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 995,
+      "canonical_pixel_ratio": 0.997455,
+      "wall_exact_pct": 3.3523,
+      "wall_encoded_pct": 3.4523,
+      "wall_thickness_px_est": 25.9,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "81",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1021,
+      "canonical_pixel_ratio": 0.998577,
+      "wall_exact_pct": 1.7449,
+      "wall_encoded_pct": 1.8072,
+      "wall_thickness_px_est": 28.93,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "82",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1078,
+      "canonical_pixel_ratio": 0.99865,
+      "wall_exact_pct": 2.1229,
+      "wall_encoded_pct": 2.1896,
+      "wall_thickness_px_est": 30.79,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "83",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1902,
+      "canonical_pixel_ratio": 0.99759,
+      "wall_exact_pct": 2.9236,
+      "wall_encoded_pct": 3.0261,
+      "wall_thickness_px_est": 29.76,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "84",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 774,
+      "canonical_pixel_ratio": 0.9979,
+      "wall_exact_pct": 2.4944,
+      "wall_encoded_pct": 2.5964,
+      "wall_thickness_px_est": 27.09,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "85",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1341,
+      "canonical_pixel_ratio": 0.996921,
+      "wall_exact_pct": 3.9191,
+      "wall_encoded_pct": 4.0474,
+      "wall_thickness_px_est": 28.26,
+      "dominant_fg_rgb": "(214,70,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(142,70,142)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "86",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1183,
+      "canonical_pixel_ratio": 0.998675,
+      "wall_exact_pct": 1.7286,
+      "wall_encoded_pct": 1.7947,
+      "wall_thickness_px_est": 30.24,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "87",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1219,
+      "canonical_pixel_ratio": 0.997479,
+      "wall_exact_pct": 2.6916,
+      "wall_encoded_pct": 2.7889,
+      "wall_thickness_px_est": 25.21,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "88",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 830,
+      "canonical_pixel_ratio": 0.998399,
+      "wall_exact_pct": 2.2261,
+      "wall_encoded_pct": 2.3049,
+      "wall_thickness_px_est": 32.92,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "89",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1046,
+      "canonical_pixel_ratio": 0.997528,
+      "wall_exact_pct": 2.8018,
+      "wall_encoded_pct": 2.8952,
+      "wall_thickness_px_est": 26.37,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "90",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1484,
+      "canonical_pixel_ratio": 0.998096,
+      "wall_exact_pct": 2.4019,
+      "wall_encoded_pct": 2.4812,
+      "wall_thickness_px_est": 33.48,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "91",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1489,
+      "canonical_pixel_ratio": 0.996766,
+      "wall_exact_pct": 3.697,
+      "wall_encoded_pct": 3.842,
+      "wall_thickness_px_est": 29.09,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "92",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1101,
+      "canonical_pixel_ratio": 0.998963,
+      "wall_exact_pct": 1.6061,
+      "wall_encoded_pct": 1.6429,
+      "wall_thickness_px_est": 32.86,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "93",
+      "width": 3508,
+      "height": 2480,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1996,
+      "canonical_pixel_ratio": 0.997411,
+      "wall_exact_pct": 2.2114,
+      "wall_encoded_pct": 2.3142,
+      "wall_thickness_px_est": 24.58,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "94",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1079,
+      "canonical_pixel_ratio": 0.99789,
+      "wall_exact_pct": 2.5533,
+      "wall_encoded_pct": 2.6571,
+      "wall_thickness_px_est": 29.78,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "95",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1137,
+      "canonical_pixel_ratio": 0.99845,
+      "wall_exact_pct": 1.6453,
+      "wall_encoded_pct": 1.7121,
+      "wall_thickness_px_est": 29.95,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "96",
+      "width": 2479,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 905,
+      "canonical_pixel_ratio": 0.998726,
+      "wall_exact_pct": 1.5853,
+      "wall_encoded_pct": 1.6447,
+      "wall_thickness_px_est": 32.85,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "97",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1054,
+      "canonical_pixel_ratio": 0.99852,
+      "wall_exact_pct": 1.9393,
+      "wall_encoded_pct": 2.0025,
+      "wall_thickness_px_est": 30.57,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "98",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1835,
+      "canonical_pixel_ratio": 0.998004,
+      "wall_exact_pct": 2.0796,
+      "wall_encoded_pct": 2.1611,
+      "wall_thickness_px_est": 27.24,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "99",
+      "width": 2480,
+      "height": 3508,
+      "x_mode": "RGB",
+      "unique_rgb_count": 1008,
+      "canonical_pixel_ratio": 0.998936,
+      "wall_exact_pct": 1.4619,
+      "wall_encoded_pct": 1.5034,
+      "wall_thickness_px_est": 29.62,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "100",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 710,
+      "canonical_pixel_ratio": 0.999802,
+      "wall_exact_pct": 0.9869,
+      "wall_encoded_pct": 0.9945,
+      "wall_thickness_px_est": 40.99,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "101",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 1025,
+      "canonical_pixel_ratio": 0.999747,
+      "wall_exact_pct": 0.69,
+      "wall_encoded_pct": 0.7,
+      "wall_thickness_px_est": 38.34,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "102",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 996,
+      "canonical_pixel_ratio": 0.999671,
+      "wall_exact_pct": 0.7763,
+      "wall_encoded_pct": 0.7895,
+      "wall_thickness_px_est": 41.64,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "103",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 573,
+      "canonical_pixel_ratio": 0.999851,
+      "wall_exact_pct": 0.4261,
+      "wall_encoded_pct": 0.431,
+      "wall_thickness_px_est": 40.1,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "104",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 722,
+      "canonical_pixel_ratio": 0.999815,
+      "wall_exact_pct": 0.3718,
+      "wall_encoded_pct": 0.3786,
+      "wall_thickness_px_est": 46.79,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "105",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 830,
+      "canonical_pixel_ratio": 0.99968,
+      "wall_exact_pct": 0.7261,
+      "wall_encoded_pct": 0.7416,
+      "wall_thickness_px_est": 39.47,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "106",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 981,
+      "canonical_pixel_ratio": 0.999802,
+      "wall_exact_pct": 0.6235,
+      "wall_encoded_pct": 0.6305,
+      "wall_thickness_px_est": 45.0,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "107",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 896,
+      "canonical_pixel_ratio": 0.999542,
+      "wall_exact_pct": 0.9277,
+      "wall_encoded_pct": 0.9513,
+      "wall_thickness_px_est": 41.48,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "108",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 633,
+      "canonical_pixel_ratio": 0.99974,
+      "wall_exact_pct": 0.5718,
+      "wall_encoded_pct": 0.5848,
+      "wall_thickness_px_est": 39.2,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "109",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 770,
+      "canonical_pixel_ratio": 0.999791,
+      "wall_exact_pct": 0.4376,
+      "wall_encoded_pct": 0.4459,
+      "wall_thickness_px_est": 43.7,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "110",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 622,
+      "canonical_pixel_ratio": 0.999808,
+      "wall_exact_pct": 0.4568,
+      "wall_encoded_pct": 0.4655,
+      "wall_thickness_px_est": 41.29,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "111",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 726,
+      "canonical_pixel_ratio": 0.999806,
+      "wall_exact_pct": 0.4435,
+      "wall_encoded_pct": 0.4506,
+      "wall_thickness_px_est": 43.65,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "112",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 698,
+      "canonical_pixel_ratio": 0.999792,
+      "wall_exact_pct": 0.4665,
+      "wall_encoded_pct": 0.4757,
+      "wall_thickness_px_est": 38.09,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "113",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 750,
+      "canonical_pixel_ratio": 0.999848,
+      "wall_exact_pct": 0.2937,
+      "wall_encoded_pct": 0.2999,
+      "wall_thickness_px_est": 49.4,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "114",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 698,
+      "canonical_pixel_ratio": 0.999796,
+      "wall_exact_pct": 0.4563,
+      "wall_encoded_pct": 0.4653,
+      "wall_thickness_px_est": 39.22,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "115",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 724,
+      "canonical_pixel_ratio": 0.999857,
+      "wall_exact_pct": 0.3421,
+      "wall_encoded_pct": 0.3461,
+      "wall_thickness_px_est": 35.64,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "116",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGBA",
+      "unique_rgb_count": 690,
+      "canonical_pixel_ratio": 0.999799,
+      "wall_exact_pct": 0.461,
+      "wall_encoded_pct": 0.4698,
+      "wall_thickness_px_est": 40.57,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "117",
+      "width": 5671,
+      "height": 7383,
+      "x_mode": "RGB",
+      "unique_rgb_count": 538,
+      "canonical_pixel_ratio": 0.999879,
+      "wall_exact_pct": 0.3102,
+      "wall_encoded_pct": 0.3129,
+      "wall_thickness_px_est": 45.69,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "118",
+      "width": 2550,
+      "height": 3300,
+      "x_mode": "L",
+      "unique_rgb_count": 1045,
+      "canonical_pixel_ratio": 0.998938,
+      "wall_exact_pct": 2.5106,
+      "wall_encoded_pct": 2.5571,
+      "wall_thickness_px_est": 32.95,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "119",
+      "width": 2550,
+      "height": 3300,
+      "x_mode": "L",
+      "unique_rgb_count": 854,
+      "canonical_pixel_ratio": 0.9992,
+      "wall_exact_pct": 2.5378,
+      "wall_encoded_pct": 2.5601,
+      "wall_thickness_px_est": 32.28,
+      "dominant_fg_rgb": "(0,142,142)",
+      "present_fg_rgbs": [
+        "(0,142,142)",
+        "(139,186,0)",
+        "(175,216,248)",
+        "(214,70,70)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "120",
+      "width": 2550,
+      "height": 3300,
+      "x_mode": "L",
+      "unique_rgb_count": 694,
+      "canonical_pixel_ratio": 0.998614,
+      "wall_exact_pct": 4.8108,
+      "wall_encoded_pct": 4.8602,
+      "wall_thickness_px_est": 35.17,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    },
+    {
+      "sample_id": "121",
+      "width": 2550,
+      "height": 3300,
+      "x_mode": "L",
+      "unique_rgb_count": 560,
+      "canonical_pixel_ratio": 0.998459,
+      "wall_exact_pct": 4.6939,
+      "wall_encoded_pct": 4.7543,
+      "wall_thickness_px_est": 34.11,
+      "dominant_fg_rgb": "(255,142,70)",
+      "present_fg_rgbs": [
+        "(139,186,0)",
+        "(175,216,248)",
+        "(246,189,15)",
+        "(255,142,70)"
+      ]
+    }
+  ]
+}
