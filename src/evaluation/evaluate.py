@@ -18,7 +18,20 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from src.evaluation.metrics import aggregate_metrics, calculate_metrics
-from src.inference.predict import load_image, predict, visualize_prediction
+from src.inference.predict import (
+    TORCH_AVAILABLE,
+    _resolve_device,
+    load_image,
+    predict,
+    visualize_prediction,
+)
+
+try:
+    import torch
+    import torch.nn as nn
+except ImportError:
+    torch = None  # type: ignore[assignment]
+    nn = None  # type: ignore[assignment]
 
 
 def plot_confusion_matrix(
@@ -274,8 +287,9 @@ def evaluate_dataloader(
     output_dir: Optional[Union[str, Path]] = None,
     max_visualizations: int = 10,
     device: Optional[Any] = None,
+    sample_ids: Optional[Sequence[str]] = None,
 ) -> Dict[str, Any]:
-    """Evaluate a trained U-Net directly on Anggota 1's PyTorch DataLoader."""
+    """Evaluate a trained U-Net directly on a PyTorch DataLoader."""
     per_sample: List[Dict[str, Any]] = []
     vis_dir = Path(output_dir) / "visualizations" if output_dir else None
     if vis_dir:
@@ -310,7 +324,11 @@ def evaluate_dataloader(
                 device=device,
             )
 
-            sample_id = f"sample_{sample_idx:04d}"
+            sample_id = (
+                str(sample_ids[sample_idx])
+                if sample_ids is not None and sample_idx < len(sample_ids)
+                else f"sample_{sample_idx:04d}"
+            )
             metrics = calculate_metrics(
                 prediction=pred_mask,
                 target=target_mask,
@@ -424,3 +442,143 @@ def evaluate_directory(
         max_visualizations=max_visualizations,
         device=device,
     )
+
+
+def sweep_thresholds(
+    model: Any,
+    dataloader: Iterable[Tuple[Any, Any]],
+    thresholds: Sequence[float],
+    device: Optional[Any] = None,
+) -> Dict[str, Any]:
+    """Evaluate a binary segmentation model across multiple probability thresholds.
+
+    Runs the model once per batch to compute probabilities, then evaluates every
+    threshold without re-running inference. Intended for validation split tuning
+    (never tune thresholds on the held-out test set).
+    """
+    thresh_list = [float(t) for t in thresholds]
+    if not thresh_list:
+        raise ValueError("thresholds tidak boleh kosong.")
+
+    is_torch_module = TORCH_AVAILABLE and nn is not None and isinstance(model, nn.Module)
+    resolved_device = _resolve_device(device) if is_torch_module else None
+    if is_torch_module:
+        model.eval()
+
+    per_thresh_metrics: Dict[float, List[Dict[str, Any]]] = {t: [] for t in thresh_list}
+    per_thresh_counts: Dict[float, Dict[str, int]] = {
+        t: {"tp": 0, "fp": 0, "fn": 0} for t in thresh_list
+    }
+
+    for batch_images, batch_masks in dataloader:
+        imgs_np = (
+            batch_images.detach().cpu().numpy()
+            if hasattr(batch_images, "detach")
+            else np.asarray(batch_images)
+        ).astype(np.float32)
+        masks_np = (
+            batch_masks.detach().cpu().numpy()
+            if hasattr(batch_masks, "detach")
+            else np.asarray(batch_masks)
+        )
+
+        if is_torch_module:
+            inp = torch.from_numpy(imgs_np).float().to(resolved_device)
+            with torch.no_grad():
+                logits = model(inp)
+            logits_np = logits.detach().cpu().numpy()
+        else:
+            out = model(imgs_np)
+            logits_np = (
+                out.detach().cpu().numpy()
+                if hasattr(out, "detach")
+                else np.asarray(out, dtype=np.float32)
+            )
+
+        if logits_np.ndim != 4 or logits_np.shape[1] != 1:
+            raise ValueError(
+                f"sweep_thresholds hanya mendukung binary segmentation (1 output channel), "
+                f"diterima output shape {logits_np.shape}."
+            )
+
+        clipped = np.clip(logits_np[:, 0], -50.0, 50.0)
+        probs = 1.0 / (1.0 + np.exp(-clipped))
+
+        batch_size = imgs_np.shape[0]
+        for b in range(batch_size):
+            target_mask = masks_np[b]
+            if target_mask.ndim == 3 and target_mask.shape[0] == 1:
+                target_mask = target_mask[0]
+            prob_b = probs[b]
+
+            for t in thresh_list:
+                pred_b = (prob_b >= t).astype(np.uint8)
+                m = calculate_metrics(pred_b, target_mask, num_classes=2)
+                per_thresh_metrics[t].append(m)
+                counts = m["counts"]
+                per_thresh_counts[t]["tp"] += counts["tp"]
+                per_thresh_counts[t]["fp"] += counts["fp"]
+                per_thresh_counts[t]["fn"] += counts["fn"]
+
+    results: List[Dict[str, Any]] = []
+    for t in thresh_list:
+        ms = per_thresh_metrics[t]
+        c = per_thresh_counts[t]
+        denom = c["tp"] + c["fp"] + c["fn"]
+        micro_iou = float(c["tp"] / (denom + 1e-7)) if denom > 0 else 1.0
+        results.append(
+            {
+                "threshold": t,
+                "mean_iou": float(np.mean([m["iou"] for m in ms])) if ms else 0.0,
+                "mean_dice": float(np.mean([m["dice"] for m in ms])) if ms else 0.0,
+                "mean_precision": float(np.mean([m["precision"] for m in ms])) if ms else 0.0,
+                "mean_recall": float(np.mean([m["recall"] for m in ms])) if ms else 0.0,
+                "mean_f1": float(np.mean([m["f1_score"] for m in ms])) if ms else 0.0,
+                "micro_iou": micro_iou,
+            }
+        )
+
+    best_entry = max(results, key=lambda r: (r["mean_iou"], r["mean_dice"]))
+    return {
+        "thresholds": thresh_list,
+        "results": results,
+        "best_threshold_by_mean_iou": float(best_entry["threshold"]),
+        "best_metrics": best_entry,
+    }
+
+
+def plot_threshold_sweep(
+    result: Dict[str, Any],
+    save_path: Optional[Union[str, Path]] = None,
+    title: str = "Validation Threshold Sweep",
+):
+    """Plot mean IoU, Dice, Precision, and Recall versus probability threshold."""
+    rows = result.get("results", [])
+    xs = [r["threshold"] for r in rows]
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    ax.plot(xs, [r["mean_iou"] for r in rows], marker="o", label="Mean IoU")
+    ax.plot(xs, [r["mean_dice"] for r in rows], marker="s", label="Mean Dice")
+    ax.plot(xs, [r["mean_precision"] for r in rows], marker="^", label="Mean Precision")
+    ax.plot(xs, [r["mean_recall"] for r in rows], marker="v", label="Mean Recall")
+
+    best_t = result.get("best_threshold_by_mean_iou")
+    if best_t is not None:
+        ax.axvline(best_t, color="gray", linestyle="--", alpha=0.7, label=f"Best t={best_t:.2f}")
+
+    ax.set(
+        xlabel="Probability Threshold",
+        ylabel="Score",
+        title=title,
+        ylim=(0.0, 1.05),
+    )
+    ax.grid(alpha=0.25)
+    ax.legend()
+    fig.tight_layout()
+
+    if save_path is not None:
+        out_path = Path(save_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out_path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    return fig

@@ -6,6 +6,8 @@ from .evaluate import (
     evaluate_directory,
     evaluate_pairs,
     plot_confusion_matrix,
+    plot_threshold_sweep,
+    sweep_thresholds,
 )
 from .metrics import (
     aggregate_metrics,
@@ -22,4 +24,6 @@ __all__ = [
     "evaluate_directory",
     "evaluate_pairs",
     "plot_confusion_matrix",
+    "plot_threshold_sweep",
+    "sweep_thresholds",
 ]
