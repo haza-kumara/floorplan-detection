@@ -169,6 +169,39 @@ def test_analyze_failures_diagnosis():
     assert "Under-segmentation" in failures[1]["diagnosis"]
 
 
+def test_cmd_predict_uses_checkpoint_image_size(monkeypatch, tmp_path: Path):
+    import argparse
+    import main as cli
+
+    seen = {}
+    monkeypatch.setattr(
+        cli,
+        "load_checkpoint",
+        lambda **_kwargs: (object(), {"in_channels": 3, "image_size": (128, 128)}),
+    )
+    monkeypatch.setattr(
+        cli,
+        "predict",
+        lambda **kwargs: seen.update(kwargs) or np.zeros((8, 8), dtype=np.uint8),
+    )
+    monkeypatch.setattr(cli, "visualize_prediction", lambda **_kwargs: None)
+
+    code = cli.cmd_predict(
+        argparse.Namespace(
+            checkpoint="unused.pth",
+            image="unused.png",
+            output=str(tmp_path / "prediction.png"),
+            image_size=None,
+            in_channels=None,
+            num_classes=None,
+            threshold=0.5,
+        )
+    )
+
+    assert code == 0
+    assert seen["image_size"] == (128, 128)
+
+
 def test_cli_check_command():
     repo_root = Path(__file__).resolve().parents[1]
     proc = subprocess.run(

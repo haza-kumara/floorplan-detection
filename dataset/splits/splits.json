@@ -1,0 +1,870 @@
+{
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_pairs": 121,
+  "duplicate_groups_count": 105,
+  "counts": {
+    "train": 73,
+    "val": 21,
+    "test": 27
+  },
+  "splits": {
+    "train": [
+      {
+        "sample_id": "1",
+        "image": "dataset/raw/X/1.png",
+        "mask": "dataset/raw/Y/1 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 0
+      },
+      {
+        "sample_id": "2",
+        "image": "dataset/raw/X/2.png",
+        "mask": "dataset/raw/Y/2 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 1
+      },
+      {
+        "sample_id": "3",
+        "image": "dataset/raw/X/3.png",
+        "mask": "dataset/raw/Y/3 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 2
+      },
+      {
+        "sample_id": "4",
+        "image": "dataset/raw/X/4.png",
+        "mask": "dataset/raw/Y/4 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 3
+      },
+      {
+        "sample_id": "7",
+        "image": "dataset/raw/X/7.png",
+        "mask": "dataset/raw/Y/7 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 5
+      },
+      {
+        "sample_id": "8",
+        "image": "dataset/raw/X/8.png",
+        "mask": "dataset/raw/Y/8 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 6
+      },
+      {
+        "sample_id": "10",
+        "image": "dataset/raw/X/10.png",
+        "mask": "dataset/raw/Y/10 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 8
+      },
+      {
+        "sample_id": "11",
+        "image": "dataset/raw/X/11.png",
+        "mask": "dataset/raw/Y/11 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 9
+      },
+      {
+        "sample_id": "12",
+        "image": "dataset/raw/X/12.png",
+        "mask": "dataset/raw/Y/12 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 10
+      },
+      {
+        "sample_id": "13",
+        "image": "dataset/raw/X/13.png",
+        "mask": "dataset/raw/Y/13 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 11
+      },
+      {
+        "sample_id": "14",
+        "image": "dataset/raw/X/14.png",
+        "mask": "dataset/raw/Y/14 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 12
+      },
+      {
+        "sample_id": "15",
+        "image": "dataset/raw/X/15.png",
+        "mask": "dataset/raw/Y/15 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 13
+      },
+      {
+        "sample_id": "17",
+        "image": "dataset/raw/X/17.png",
+        "mask": "dataset/raw/Y/17 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 15
+      },
+      {
+        "sample_id": "19",
+        "image": "dataset/raw/X/19.png",
+        "mask": "dataset/raw/Y/19 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 17
+      },
+      {
+        "sample_id": "20",
+        "image": "dataset/raw/X/20.png",
+        "mask": "dataset/raw/Y/20 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 18
+      },
+      {
+        "sample_id": "25",
+        "image": "dataset/raw/X/25.png",
+        "mask": "dataset/raw/Y/25 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 23
+      },
+      {
+        "sample_id": "26",
+        "image": "dataset/raw/X/26.png",
+        "mask": "dataset/raw/Y/26 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 24
+      },
+      {
+        "sample_id": "27",
+        "image": "dataset/raw/X/27.png",
+        "mask": "dataset/raw/Y/27 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 25
+      },
+      {
+        "sample_id": "28",
+        "image": "dataset/raw/X/28.png",
+        "mask": "dataset/raw/Y/28 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 26
+      },
+      {
+        "sample_id": "30",
+        "image": "dataset/raw/X/30.png",
+        "mask": "dataset/raw/Y/30 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 28
+      },
+      {
+        "sample_id": "31",
+        "image": "dataset/raw/X/31.png",
+        "mask": "dataset/raw/Y/31 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 29
+      },
+      {
+        "sample_id": "33",
+        "image": "dataset/raw/X/33.png",
+        "mask": "dataset/raw/Y/33 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 31
+      },
+      {
+        "sample_id": "34",
+        "image": "dataset/raw/X/34.png",
+        "mask": "dataset/raw/Y/34 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 32
+      },
+      {
+        "sample_id": "35",
+        "image": "dataset/raw/X/35.png",
+        "mask": "dataset/raw/Y/35 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 33
+      },
+      {
+        "sample_id": "36",
+        "image": "dataset/raw/X/36.png",
+        "mask": "dataset/raw/Y/36 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 34
+      },
+      {
+        "sample_id": "37",
+        "image": "dataset/raw/X/37.png",
+        "mask": "dataset/raw/Y/37 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 35
+      },
+      {
+        "sample_id": "38",
+        "image": "dataset/raw/X/38.png",
+        "mask": "dataset/raw/Y/38 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 36
+      },
+      {
+        "sample_id": "39",
+        "image": "dataset/raw/X/39.png",
+        "mask": "dataset/raw/Y/39 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 37
+      },
+      {
+        "sample_id": "41",
+        "image": "dataset/raw/X/41.png",
+        "mask": "dataset/raw/Y/41 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 39
+      },
+      {
+        "sample_id": "42",
+        "image": "dataset/raw/X/42.png",
+        "mask": "dataset/raw/Y/42 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 40
+      },
+      {
+        "sample_id": "43",
+        "image": "dataset/raw/X/43.png",
+        "mask": "dataset/raw/Y/43 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 41
+      },
+      {
+        "sample_id": "47",
+        "image": "dataset/raw/X/47.png",
+        "mask": "dataset/raw/Y/47 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 45
+      },
+      {
+        "sample_id": "48",
+        "image": "dataset/raw/X/48.png",
+        "mask": "dataset/raw/Y/48 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 46
+      },
+      {
+        "sample_id": "49",
+        "image": "dataset/raw/X/49.png",
+        "mask": "dataset/raw/Y/49 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 47
+      },
+      {
+        "sample_id": "50",
+        "image": "dataset/raw/X/50.png",
+        "mask": "dataset/raw/Y/50 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 48
+      },
+      {
+        "sample_id": "52",
+        "image": "dataset/raw/X/52.png",
+        "mask": "dataset/raw/Y/52 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 50
+      },
+      {
+        "sample_id": "53",
+        "image": "dataset/raw/X/53.png",
+        "mask": "dataset/raw/Y/53 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 51
+      },
+      {
+        "sample_id": "55",
+        "image": "dataset/raw/X/55.png",
+        "mask": "dataset/raw/Y/55 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 53
+      },
+      {
+        "sample_id": "56",
+        "image": "dataset/raw/X/56.png",
+        "mask": "dataset/raw/Y/56 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 54
+      },
+      {
+        "sample_id": "58",
+        "image": "dataset/raw/X/58.png",
+        "mask": "dataset/raw/Y/58 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 56
+      },
+      {
+        "sample_id": "60",
+        "image": "dataset/raw/X/60.png",
+        "mask": "dataset/raw/Y/60 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 58
+      },
+      {
+        "sample_id": "61",
+        "image": "dataset/raw/X/61.png",
+        "mask": "dataset/raw/Y/61 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 59
+      },
+      {
+        "sample_id": "62",
+        "image": "dataset/raw/X/62.png",
+        "mask": "dataset/raw/Y/62 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 60
+      },
+      {
+        "sample_id": "65",
+        "image": "dataset/raw/X/65.png",
+        "mask": "dataset/raw/Y/65 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 63
+      },
+      {
+        "sample_id": "66",
+        "image": "dataset/raw/X/66.png",
+        "mask": "dataset/raw/Y/66 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 64
+      },
+      {
+        "sample_id": "67",
+        "image": "dataset/raw/X/67.png",
+        "mask": "dataset/raw/Y/67 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 65
+      },
+      {
+        "sample_id": "69",
+        "image": "dataset/raw/X/69.png",
+        "mask": "dataset/raw/Y/69 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 67
+      },
+      {
+        "sample_id": "70",
+        "image": "dataset/raw/X/70.png",
+        "mask": "dataset/raw/Y/70 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 68
+      },
+      {
+        "sample_id": "71",
+        "image": "dataset/raw/X/71.png",
+        "mask": "dataset/raw/Y/71 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 69
+      },
+      {
+        "sample_id": "72",
+        "image": "dataset/raw/X/72.png",
+        "mask": "dataset/raw/Y/72 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 70
+      },
+      {
+        "sample_id": "73",
+        "image": "dataset/raw/X/73.png",
+        "mask": "dataset/raw/Y/73 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 71
+      },
+      {
+        "sample_id": "78",
+        "image": "dataset/raw/X/78.png",
+        "mask": "dataset/raw/Y/78 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 76
+      },
+      {
+        "sample_id": "79",
+        "image": "dataset/raw/X/79.png",
+        "mask": "dataset/raw/Y/79 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 77
+      },
+      {
+        "sample_id": "80",
+        "image": "dataset/raw/X/80.png",
+        "mask": "dataset/raw/Y/80 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 78
+      },
+      {
+        "sample_id": "81",
+        "image": "dataset/raw/X/81.png",
+        "mask": "dataset/raw/Y/81 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 79
+      },
+      {
+        "sample_id": "82",
+        "image": "dataset/raw/X/82.png",
+        "mask": "dataset/raw/Y/82 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 80
+      },
+      {
+        "sample_id": "83",
+        "image": "dataset/raw/X/83.png",
+        "mask": "dataset/raw/Y/83 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 81
+      },
+      {
+        "sample_id": "84",
+        "image": "dataset/raw/X/84.png",
+        "mask": "dataset/raw/Y/84 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 82
+      },
+      {
+        "sample_id": "85",
+        "image": "dataset/raw/X/85.png",
+        "mask": "dataset/raw/Y/85 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 83
+      },
+      {
+        "sample_id": "88",
+        "image": "dataset/raw/X/88.png",
+        "mask": "dataset/raw/Y/88 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 86
+      },
+      {
+        "sample_id": "90",
+        "image": "dataset/raw/X/90.png",
+        "mask": "dataset/raw/Y/90 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 88
+      },
+      {
+        "sample_id": "91",
+        "image": "dataset/raw/X/91.png",
+        "mask": "dataset/raw/Y/91 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 89
+      },
+      {
+        "sample_id": "93",
+        "image": "dataset/raw/X/93.png",
+        "mask": "dataset/raw/Y/93 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 91
+      },
+      {
+        "sample_id": "95",
+        "image": "dataset/raw/X/95.png",
+        "mask": "dataset/raw/Y/95 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 93
+      },
+      {
+        "sample_id": "96",
+        "image": "dataset/raw/X/96.png",
+        "mask": "dataset/raw/Y/96 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 94
+      },
+      {
+        "sample_id": "97",
+        "image": "dataset/raw/X/97.png",
+        "mask": "dataset/raw/Y/97 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 95
+      },
+      {
+        "sample_id": "98",
+        "image": "dataset/raw/X/98.png",
+        "mask": "dataset/raw/Y/98 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 96
+      },
+      {
+        "sample_id": "99",
+        "image": "dataset/raw/X/99.png",
+        "mask": "dataset/raw/Y/99 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 97
+      },
+      {
+        "sample_id": "107",
+        "image": "dataset/raw/X/107.png",
+        "mask": "dataset/raw/Y/107 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 100
+      },
+      {
+        "sample_id": "118",
+        "image": "dataset/raw/X/118.png",
+        "mask": "dataset/raw/Y/118 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 101
+      },
+      {
+        "sample_id": "119",
+        "image": "dataset/raw/X/119.png",
+        "mask": "dataset/raw/Y/119 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 102
+      },
+      {
+        "sample_id": "120",
+        "image": "dataset/raw/X/120.png",
+        "mask": "dataset/raw/Y/120 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 103
+      },
+      {
+        "sample_id": "121",
+        "image": "dataset/raw/X/121.png",
+        "mask": "dataset/raw/Y/121 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 104
+      }
+    ],
+    "val": [
+      {
+        "sample_id": "5",
+        "image": "dataset/raw/X/5.png",
+        "mask": "dataset/raw/Y/5 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 4
+      },
+      {
+        "sample_id": "6",
+        "image": "dataset/raw/X/6.png",
+        "mask": "dataset/raw/Y/6 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 4
+      },
+      {
+        "sample_id": "16",
+        "image": "dataset/raw/X/16.png",
+        "mask": "dataset/raw/Y/16 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 14
+      },
+      {
+        "sample_id": "21",
+        "image": "dataset/raw/X/21.png",
+        "mask": "dataset/raw/Y/21 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 19
+      },
+      {
+        "sample_id": "40",
+        "image": "dataset/raw/X/40.png",
+        "mask": "dataset/raw/Y/40 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 38
+      },
+      {
+        "sample_id": "44",
+        "image": "dataset/raw/X/44.png",
+        "mask": "dataset/raw/Y/44 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 42
+      },
+      {
+        "sample_id": "51",
+        "image": "dataset/raw/X/51.png",
+        "mask": "dataset/raw/Y/51 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 49
+      },
+      {
+        "sample_id": "54",
+        "image": "dataset/raw/X/54.png",
+        "mask": "dataset/raw/Y/54 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 52
+      },
+      {
+        "sample_id": "59",
+        "image": "dataset/raw/X/59.png",
+        "mask": "dataset/raw/Y/59 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 57
+      },
+      {
+        "sample_id": "64",
+        "image": "dataset/raw/X/64.png",
+        "mask": "dataset/raw/Y/64 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 62
+      },
+      {
+        "sample_id": "68",
+        "image": "dataset/raw/X/68.png",
+        "mask": "dataset/raw/Y/68 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 66
+      },
+      {
+        "sample_id": "77",
+        "image": "dataset/raw/X/77.png",
+        "mask": "dataset/raw/Y/77 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 75
+      },
+      {
+        "sample_id": "86",
+        "image": "dataset/raw/X/86.png",
+        "mask": "dataset/raw/Y/86 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 84
+      },
+      {
+        "sample_id": "89",
+        "image": "dataset/raw/X/89.png",
+        "mask": "dataset/raw/Y/89 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 87
+      },
+      {
+        "sample_id": "92",
+        "image": "dataset/raw/X/92.png",
+        "mask": "dataset/raw/Y/92 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 90
+      },
+      {
+        "sample_id": "94",
+        "image": "dataset/raw/X/94.png",
+        "mask": "dataset/raw/Y/94 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 92
+      },
+      {
+        "sample_id": "100",
+        "image": "dataset/raw/X/100.png",
+        "mask": "dataset/raw/Y/100 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 98
+      },
+      {
+        "sample_id": "101",
+        "image": "dataset/raw/X/101.png",
+        "mask": "dataset/raw/Y/101 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 98
+      },
+      {
+        "sample_id": "102",
+        "image": "dataset/raw/X/102.png",
+        "mask": "dataset/raw/Y/102 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 98
+      },
+      {
+        "sample_id": "105",
+        "image": "dataset/raw/X/105.png",
+        "mask": "dataset/raw/Y/105 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 98
+      },
+      {
+        "sample_id": "106",
+        "image": "dataset/raw/X/106.png",
+        "mask": "dataset/raw/Y/106 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 98
+      }
+    ],
+    "test": [
+      {
+        "sample_id": "9",
+        "image": "dataset/raw/X/9.png",
+        "mask": "dataset/raw/Y/9 (2).png",
+        "tier": "std_res",
+        "duplicate_group": 7
+      },
+      {
+        "sample_id": "18",
+        "image": "dataset/raw/X/18.png",
+        "mask": "dataset/raw/Y/18 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 16
+      },
+      {
+        "sample_id": "22",
+        "image": "dataset/raw/X/22.png",
+        "mask": "dataset/raw/Y/22 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 20
+      },
+      {
+        "sample_id": "23",
+        "image": "dataset/raw/X/23.png",
+        "mask": "dataset/raw/Y/23 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 21
+      },
+      {
+        "sample_id": "24",
+        "image": "dataset/raw/X/24.png",
+        "mask": "dataset/raw/Y/24 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 22
+      },
+      {
+        "sample_id": "29",
+        "image": "dataset/raw/X/29.png",
+        "mask": "dataset/raw/Y/29 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 27
+      },
+      {
+        "sample_id": "32",
+        "image": "dataset/raw/X/32.png",
+        "mask": "dataset/raw/Y/32 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 30
+      },
+      {
+        "sample_id": "45",
+        "image": "dataset/raw/X/45.png",
+        "mask": "dataset/raw/Y/45 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 43
+      },
+      {
+        "sample_id": "46",
+        "image": "dataset/raw/X/46.png",
+        "mask": "dataset/raw/Y/46 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 44
+      },
+      {
+        "sample_id": "57",
+        "image": "dataset/raw/X/57.png",
+        "mask": "dataset/raw/Y/57 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 55
+      },
+      {
+        "sample_id": "63",
+        "image": "dataset/raw/X/63.png",
+        "mask": "dataset/raw/Y/63 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 61
+      },
+      {
+        "sample_id": "74",
+        "image": "dataset/raw/X/74.png",
+        "mask": "dataset/raw/Y/74 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 72
+      },
+      {
+        "sample_id": "75",
+        "image": "dataset/raw/X/75.png",
+        "mask": "dataset/raw/Y/75 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 73
+      },
+      {
+        "sample_id": "76",
+        "image": "dataset/raw/X/76.png",
+        "mask": "dataset/raw/Y/76 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 74
+      },
+      {
+        "sample_id": "87",
+        "image": "dataset/raw/X/87.png",
+        "mask": "dataset/raw/Y/87 (2).png",
+        "tier": "high_res",
+        "duplicate_group": 85
+      },
+      {
+        "sample_id": "103",
+        "image": "dataset/raw/X/103.png",
+        "mask": "dataset/raw/Y/103 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "104",
+        "image": "dataset/raw/X/104.png",
+        "mask": "dataset/raw/Y/104 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "108",
+        "image": "dataset/raw/X/108.png",
+        "mask": "dataset/raw/Y/108 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "109",
+        "image": "dataset/raw/X/109.png",
+        "mask": "dataset/raw/Y/109 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "110",
+        "image": "dataset/raw/X/110.png",
+        "mask": "dataset/raw/Y/110 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "111",
+        "image": "dataset/raw/X/111.png",
+        "mask": "dataset/raw/Y/111 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "112",
+        "image": "dataset/raw/X/112.png",
+        "mask": "dataset/raw/Y/112 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "113",
+        "image": "dataset/raw/X/113.png",
+        "mask": "dataset/raw/Y/113 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "114",
+        "image": "dataset/raw/X/114.png",
+        "mask": "dataset/raw/Y/114 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "115",
+        "image": "dataset/raw/X/115.png",
+        "mask": "dataset/raw/Y/115 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "116",
+        "image": "dataset/raw/X/116.png",
+        "mask": "dataset/raw/Y/116 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      },
+      {
+        "sample_id": "117",
+        "image": "dataset/raw/X/117.png",
+        "mask": "dataset/raw/Y/117 (2).png",
+        "tier": "ultra_hires",
+        "duplicate_group": 99
+      }
+    ]
+  }
+}

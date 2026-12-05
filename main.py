@@ -66,7 +66,8 @@ def cmd_predict(args: argparse.Namespace) -> int:
         in_channels=args.in_channels,
         num_classes=args.num_classes,
     )
-    image_size = (args.image_size, args.image_size)
+    saved_size = meta.get("image_size", (256, 256))
+    image_size = tuple(saved_size) if args.image_size is None else (args.image_size, args.image_size)
     pred_mask = predict(
         model=model,
         image=args.image,
@@ -132,7 +133,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="results/predictions/prediction.png",
         help="Path output visualisasi PNG",
     )
-    p_pred.add_argument("--image-size", type=int, default=256)
+    p_pred.add_argument("--image-size", type=int, default=None, help="Override ukuran input checkpoint")
     p_pred.add_argument("--in-channels", type=int, default=None)
     p_pred.add_argument("--num-classes", type=int, default=None)
     p_pred.add_argument("--threshold", type=float, default=0.5)
