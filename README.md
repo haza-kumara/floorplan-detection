@@ -1,519 +1,340 @@
-# Floorplan Detection
+# Semantic Segmentation Denah Arsitektur 2D dengan U-Net
 
-**Computer Vision Research Project for Building Element Detection in 2D Floor Plans**
+Proyek akhir KSM Computer Vision UPN Veteran Jakarta.
 
-Floorplan Detection is an early-stage Computer Vision project focused on exploring the detection and segmentation of building elements from 2D residential floor plan images.
+Sistem menerima gambar denah arsitektur 2D lalu memprediksi mask piksel dinding struktural menggunakan U-Net. Implementasi mencakup audit dataset, preprocessing, split anti-leakage, training, checkpoint, inference, evaluasi, visualisasi, CLI, dan aplikasi Streamlit.
 
-The long-term objective is to investigate how image-based building element recognition can support geometric extraction and construction quantity estimation.
+## Status
 
-> **Project Status:** Sprint 01 — Environment Setup and Dataset Exploration  
-> **Development Status:** Early Development
+Baseline end-to-end berjalan dan sudah diuji.
 
----
+- Task: binary semantic segmentation untuk `wall`.
+- Model: U-Net.
+- Input: RGB `128 x 128`.
+- Output: satu raw logit per piksel dinding.
+- Device eksperimen: CPU.
+- Checkpoint terbaik: epoch 9 dari 10 epoch.
+- Checkpoint: `checkpoints/best_model.pth`.
+- Catatan: ini baseline singkat. Metrik foreground masih rendah. Jangan gunakan Pixel Accuracy sebagai bukti utama kualitas segmentasi dinding.
 
-## 1. Project Overview
+## Fitur
 
-### Background
+- Audit 121 pasangan input-mask X/Y.
+- Validasi pairing, ukuran, format, channel, warna mask, dan duplikasi.
+- Class mapping tervalidasi `binary_wall`.
+- Preprocessing RGB, resize citra, dan resize mask nearest-neighbor.
+- Augmentasi geometris sinkron untuk citra dan mask.
+- Split train/validation/test anti-leakage.
+- U-Net dengan encoder, bottleneck, decoder, dan skip connection.
+- BCE-Dice Loss dengan `pos_weight` untuk foreground dinding yang sparse.
+- Best-checkpoint berdasarkan validation loss.
+- Inference, overlay prediksi, Pixel Accuracy, Precision, Recall, F1, Dice, IoU, confusion matrix, dan failure analysis.
+- Aplikasi Streamlit.
 
-Building floor plans contain spatial and geometric information about rooms, walls, doors, and other building elements.
+## Dataset dan Keputusan Label
 
-Extracting this information manually can be time-consuming, particularly when the information is later used for measurement and construction quantity estimation.
+Dataset: [Kaggle — asutoshprad/floor-plan-dataset](https://www.kaggle.com/datasets/asutoshprad/floor-plan-dataset)
 
-This project explores the use of Computer Vision to identify building elements from floor plan images.
-
-The initial focus is understanding the dataset, preparing image data, and establishing a foundation for future detection or segmentation experiments.
-
-### Objectives
-
-The planned objectives are:
-
-1. Explore and understand floor plan image datasets.
-2. Prepare image data for Computer Vision experiments.
-3. Investigate methods for identifying building elements.
-4. Explore semantic segmentation as a possible approach.
-5. Evaluate the accuracy of building element predictions.
-6. Investigate the conversion of visual information into geometric measurements.
-7. Explore the potential application of geometric measurements for construction quantity estimation.
-
-These objectives describe the intended direction of the project, not completed functionality.
-
----
-
-## 2. Current Scope
-
-### Current Implementation
-
-The repository is currently in its initial development stage.
-
-The verified project context is:
-
-- Python 3.12.16 virtual environment has been created.
-- The virtual environment is located in `.venv/`.
-- Dataset acquisition is represented by `download_dataset.py`.
-- A preprocessing module exists at `src/preprocessing.py`.
-- Dataset exploration and environment preparation are the current priorities.
-
-The presence of a script or module does not necessarily mean its functionality has been fully tested or completed.
-
-### Planned Scope
-
-The following capabilities are planned for future development:
-
-- Floor plan image preprocessing.
-- Building element detection or semantic segmentation.
-- Segmentation mask generation.
-- Geometric extraction.
-- Pixel-to-real-world scale calibration.
-- Wall length and room area measurement.
-- Construction material quantity estimation.
-- Material cost estimation.
-
-None of these planned capabilities should be considered implemented until the corresponding code and tests exist.
-
----
-
-## 3. Dataset
-
-### Current Dataset Source
-
-The dataset currently identified in the project is:
-
-**Kaggle — `asutoshprad/floor-plan-dataset`**
-
-Dataset reference:
-
-https://www.kaggle.com/datasets/asutoshprad/floor-plan-dataset
-
-The dataset is handled through the project's `download_dataset.py` script.
-
-The dataset's annotation structure, class definitions, licensing conditions, and suitability for semantic segmentation still need to be inspected and documented.
-
-### Dataset Directory
-
-The repository uses `dataset/` as its dataset directory.
+Struktur dataset:
 
 ```text
-dataset/
+dataset/raw/
+├── X/       # gambar denah input
+└── Y/       # annotation raster RGB
 ```
 
-The exact internal directory structure and contents should be documented after inspecting the downloaded files.
+Hasil audit:
 
-### Dataset Exploration Tasks
+| Pemeriksaan | Hasil |
+|---|---:|
+| Pasangan X/Y | 121 / 121 valid |
+| Ukuran pasangan identik | 121 / 121 |
+| File tidak terbaca | 0 |
+| Split train/validation/test | 73 / 21 / 27 |
+| Label multiclass fixed-RGB | Ditolak |
+| Label binary wall | Valid 121 / 121 |
 
-- [ ] Verify dataset download behavior.
-- [ ] Inspect the downloaded directory structure.
-- [ ] Identify image formats and resolutions.
-- [ ] Inspect annotation files, if available.
-- [ ] Identify available building element categories.
-- [ ] Review dataset licensing and usage conditions.
-- [ ] Determine whether annotations can support object detection or semantic segmentation.
-- [ ] Document dataset characteristics.
+Mask `Y` bukan multiclass fixed-RGB yang aman: warna interior berubah antar gambar karena FusionCharts palette shifting. Karena itu, memetakan warna interior menjadi room/door/window akan menciptakan label palsu.
 
-**Important:** CubiCasa5K is not currently established as the dataset used by this repository. It remains a possible alternative for future exploration, subject to compatibility and licensing review.
+Target valid yang digunakan:
 
----
+| ID | Kelas | Aturan encoding |
+|---:|---|---|
+| 0 | background | semua piksel selain dinding |
+| 1 | wall | RGB `#AFD8F8` / `(175, 216, 248)`, tolerance Euclidean `35.0` |
 
-## 4. Technical Stack
+Dokumen lengkap:
 
-### Currently Established
+- [Audit dataset](docs/dataset_report.md)
+- [Class mapping](docs/class_mapping.md)
+- [Split manifest](dataset/splits/splits.json)
 
-| Component | Status |
-|---|---|
-| Python | 3.12.16 virtual environment |
-| Environment | `.venv/` |
-| Operating environment | Ubuntu on WSL |
-| Dataset source | Kaggle floor-plan dataset |
-| Preprocessing code | `src/preprocessing.py` |
-| Dataset download script | `download_dataset.py` |
+## Kontrak Tensor
 
-### Not Yet Established
+```text
+image: float32, (B, 3, H, W), nilai [0, 1]
+mask : float32, (B, 1, H, W), nilai {0.0, 1.0}
+logit: float32, (B, 1, H, W)
+```
 
-| Technology | Status |
-|---|---|
-| PyTorch | Not installed / not verified |
-| TensorFlow | Not established |
-| U-Net | Planned |
-| DeepLabV3+ | Planned |
-| OpenCV dependency | Not verified |
-| NumPy dependency | Not verified |
-| Matplotlib dependency | Not verified |
-| Shapely | Planned |
-| scikit-image | Planned |
-| Training pipeline | Not implemented |
-| Model evaluation | Not implemented |
+Binary segmentation memakai `BCEWithLogitsLoss + Dice Loss`. Training baseline memakai `pos_weight=20` untuk menangani ketidakseimbangan foreground dinding.
 
-The project currently has no verified dependency manifest (`requirements.txt`).
-
-A dependency manifest should be created after the actual dependencies have been selected and installed.
-
----
-
-## 5. Repository Structure
-
-The currently identified structure is:
+## Struktur Proyek
 
 ```text
 floorplan-detection/
-│
-├── .venv/
-│
 ├── dataset/
-│
+│   ├── raw/X/                         # input denah
+│   ├── raw/Y/                         # mask RGB sumber
+│   └── splits/splits.json             # split deterministik
 ├── src/
-│   └── preprocessing.py
-│
-├── download_dataset.py
-│
-└── README.md
-```
-
-This is a representation of the currently identified files and directories, not a complete architecture.
-
-Additional files and directories may be introduced as development progresses.
-
-### Planned Structure
-
-The following structure is a future organizational proposal:
-
-```text
-floorplan-detection/
-│
-├── dataset/
-│
-├── notebooks/
-│
-├── src/
-│   ├── preprocessing.py
-│   ├── data/
-│   ├── models/
-│   ├── training/
-│   ├── inference/
-│   ├── geometry/
-│   └── evaluation/
-│
-├── configs/
-├── experiments/
-├── outputs/
-├── tests/
-│
-├── download_dataset.py
+│   ├── data/                          # audit, mapping, dataset, dataloader
+│   ├── models/unet.py                 # arsitektur U-Net
+│   ├── training/                      # config, loss, engine, train
+│   ├── inference/predict.py           # load checkpoint dan prediksi
+│   └── evaluation/                    # metrik dan evaluasi
+├── checkpoints/best_model.pth
+├── results/
+│   ├── audit/
+│   ├── training/training_history.png
+│   ├── predictions/
+│   └── visualizations/audit/
+├── docs/
+├── app.py                             # Streamlit
+├── main.py                            # CLI
 ├── requirements.txt
-├── .gitignore
-└── README.md
+└── tests/
 ```
 
-These planned directories should only be added when the corresponding implementation requires them.
+## Instalasi
 
----
+Kebutuhan:
 
-## 6. Research Direction
+- Python 3.12
+- Git
+- Ruang disk untuk dataset dan PyTorch
 
-### Semantic Segmentation
+Buat environment lalu pasang dependency:
 
-Semantic segmentation is one of the candidate approaches for future experiments.
+```bash
+python3.12 -m venv .venv-py312
+.venv-py312/bin/python -m pip install -r requirements.txt
+```
 
-It assigns a class label to each pixel in an image, allowing building elements to be represented as segmentation masks.
+Jika environment dibuat dengan `uv` tanpa `pip`:
 
-Potential target classes:
+```bash
+uv venv .venv-py312 --python 3.12
+uv pip install --python .venv-py312/bin/python -r requirements.txt
+```
 
-| Class ID | Class | Status |
-|---|---|---|
-| 0 | Background | Proposed |
-| 1 | Wall | Proposed |
-| 2 | Room | Proposed |
-| 3 | Door | Proposed |
-| 4 | Window | Proposed |
-| 5 | Column | Proposed |
+Verifikasi:
 
-The final classes depend on the actual dataset annotations and the project's annotation strategy.
+```bash
+.venv-py312/bin/python -c "import torch, cv2, streamlit; print(torch.__version__)"
+```
 
-### Candidate Model Architectures
+## Dataset
 
-The following architectures are research candidates, not implemented models.
+Dataset saat ini tersedia pada `dataset/raw/`. Bila belum ada, jalankan:
 
-| Architecture | Intended Role | Status |
-|---|---|---|
-| U-Net | Initial segmentation baseline | Planned |
-| DeepLabV3+ | Comparison architecture | Planned |
-| SegFormer-B0 | Optional experiment | Planned |
+```bash
+.venv-py312/bin/python download_dataset.py
+```
 
-The model selection will be revisited after dataset inspection and resource assessment.
+Script memakai `kagglehub`; akses Kaggle yang valid mungkin diperlukan pada komputer baru. Setelah download, audit ulang sebelum training:
 
----
+```bash
+.venv-py312/bin/python -m src.data.audit_dataset
+.venv-py312/bin/python -m src.data.dataloader
+```
 
-## 7. Planned Development Pipeline
-
-The long-term processing pipeline is:
+Expected DataLoader contract:
 
 ```text
-2D Floor Plan Image
-        |
-        v
-Image Preprocessing
-        |
-        v
-Building Element Detection
-        |
-        v
-Segmentation / Prediction
-        |
-        v
-Geometric Extraction
-        |
-        v
-Scale Calibration
-        |
-        v
-Quantity Takeoff
-        |
-        v
-Material Estimation
-        |
-        v
-Cost Estimation
+[train] samples=73, batch_img=(4, 3, 256, 256), batch_mask=(4, 1, 256, 256)
+[val]   samples=21, batch_img=(4, 3, 256, 256), batch_mask=(4, 1, 256, 256)
+[test]  samples=27, batch_img=(4, 3, 256, 256), batch_mask=(4, 1, 256, 256)
 ```
 
-This pipeline describes the intended research direction. It is not currently an operational end-to-end system.
+## Training
 
----
+Training baseline yang menghasilkan checkpoint saat ini:
 
-## 8. Planned Evaluation
+```bash
+.venv-py312/bin/python -m src.training.train \
+  --epochs 10 \
+  --image-size 128 \
+  --batch-size 4 \
+  --pos-weight 20
+```
 
-If semantic segmentation is implemented, candidate evaluation metrics include:
+Output:
 
-- Intersection over Union (IoU).
-- Mean Intersection over Union (mIoU).
-- Dice Score.
-- Precision.
-- Recall.
+```text
+checkpoints/best_model.pth
+results/training/training_history.png
+```
 
-If geometric extraction is implemented, potential evaluation metrics include:
+Checkpoint menyimpan `in_channels`, `num_classes`, `image_size`, task, class mapping, nama kelas, color map, `pos_weight`, epoch terbaik, validation loss, dan model state.
 
-- Mean Absolute Error (MAE).
-- Relative Error.
-- Geometric measurement error.
+## Hasil Eksperimen Baseline
 
-If material estimation is implemented, quantity estimates can be compared against manually verified ground truth measurements.
+Konfigurasi:
 
-No model performance or accuracy results are currently reported.
-
----
-
-## 9. Development Roadmap
-
-### Sprint 01 — Environment and Dataset Exploration
-
-**Current sprint**
-
-- [x] Establish project direction.
-- [x] Identify Python 3.12.16 as the project Python version.
-- [x] Create the `.venv` environment.
-- [x] Identify the Kaggle dataset source.
-- [x] Establish the initial repository files.
-- [ ] Verify the active virtual environment.
-- [ ] Inspect the dataset contents.
-- [ ] Verify the dataset download script.
-- [ ] Review dataset licensing.
-- [ ] Understand the available annotations.
-- [ ] Document dataset characteristics.
-
-**Expected deliverable:** A verified development environment and documented understanding of the dataset.
-
-### Sprint 02 — Dataset Preparation
-
-**Planned**
-
-- Inspect image and annotation formats.
-- Define target classes.
-- Prepare image and annotation pairs.
-- Implement annotation conversion if necessary.
-- Validate the processed dataset.
-
-**Expected deliverable:** A dataset suitable for the selected Computer Vision task.
-
-### Sprint 03 — Baseline Model
-
-**Planned**
-
-- Select a suitable model architecture.
-- Establish the training environment.
-- Implement dataset loading.
-- Implement the training pipeline.
-- Train the first baseline model.
-
-**Expected deliverable:** First trained model and experiment artifacts.
-
-### Sprint 04 — Model Evaluation
-
-**Planned**
-
-- Evaluate model predictions.
-- Calculate appropriate segmentation metrics.
-- Visualize prediction results.
-- Analyze model limitations.
-
-**Expected deliverable:** Evaluation report.
-
-### Sprint 05 — Model Improvement
-
-**Planned**
-
-- Experiment with alternative architectures.
-- Evaluate data augmentation.
-- Tune model parameters.
-- Compare experimental results.
-
-**Expected deliverable:** Selected segmentation model.
-
-### Sprint 06 — Geometry Extraction
-
-**Planned**
-
-- Extract wall geometry.
-- Extract room boundaries.
-- Investigate wall centerline extraction.
-- Calculate pixel-based measurements.
-
-**Expected deliverable:** Geometry extraction module.
-
-### Sprint 07 — Scale Calibration
-
-**Planned**
-
-- Implement reference-point calibration.
-- Convert pixel measurements into physical dimensions.
-- Validate measurements against known dimensions.
-
-**Expected deliverable:** Pixel-to-meter conversion module.
-
-### Sprint 08 — Material Estimation
-
-**Planned**
-
-- Calculate wall area.
-- Calculate room floor area.
-- Define material coefficients.
-- Estimate selected material quantities.
-
-**Expected deliverable:** Initial material estimation module.
-
-### Sprint 09 — Cost Estimation
-
-**Planned**
-
-- Define material price data.
-- Calculate material costs.
-- Generate preliminary cost reports.
-
-**Expected deliverable:** Initial material cost estimation module.
-
-### Sprint 10 — Integration
-
-**Planned**
-
-- Integrate the developed modules.
-- Add result visualization.
-- Add manual verification and correction where needed.
-- Perform end-to-end testing.
-
-**Expected deliverable:** Initial integrated prototype.
-
----
-
-## 10. Current Development Status
-
-**Last updated:** 17 November 2026
-
-| Area | Status |
+| Parameter | Nilai |
 |---|---|
-| Project direction | Established |
-| Repository | Exists |
-| Python 3.12.16 | Available |
-| `.venv` | Created |
-| `.venv` dependencies | Not yet verified / currently empty |
-| Dataset source | Identified |
-| Dataset inspection | Pending |
-| Dataset preprocessing | Initial module exists; behavior not yet verified |
-| Annotation conversion | Not implemented / not verified |
-| Deep Learning model | Not implemented |
-| Training pipeline | Not implemented |
-| Model evaluation | Not implemented |
-| Geometry extraction | Not implemented |
-| Quantity estimation | Not implemented |
-| Cost estimation | Not implemented |
+| Model | U-Net |
+| Task | binary wall segmentation |
+| Input | RGB 128 x 128 |
+| Train / validation / test | 73 / 21 / 27 |
+| Optimizer | Adam |
+| Learning rate | 0.001 |
+| Loss | BCE-Dice Loss |
+| `pos_weight` | 20 |
+| Epoch dijalankan | 10 |
+| Checkpoint terbaik | epoch 9 |
+| Device | CPU |
+| Best validation loss | 1.504650 |
 
-The project remains in **Sprint 01**.
+Evaluasi pada held-out test set, 27 gambar:
 
----
+| Metrik | Nilai |
+|---|---:|
+| Pixel Accuracy | 0.828864 |
+| Precision | 0.043588 |
+| Recall | 0.496661 |
+| F1-Score | 0.079305 |
+| Dice Score | 0.079305 |
+| IoU | 0.042313 |
 
-## 11. Development Environment
-
-The project is developed using Ubuntu on WSL.
-
-### Python Environment
-
-Target Python version:
+Confusion matrix pixel-level:
 
 ```text
-Python 3.12.16
+[[361653, 73479],
+ [  2226,  5010]]
 ```
 
-Virtual environment:
+Artefak hasil:
 
-```text
-.venv/
-```
+- `checkpoints/best_model.pth`
+- `results/training/training_history.png`
+- `results/predictions/evaluation_summary.json`
+- `results/predictions/per_sample_metrics.csv`
+- `results/predictions/confusion_matrix.png`
+- `results/predictions/sample_1_prediction.png`
+- `results/predictions/visualizations/`
 
-Activate the environment:
+## Interpretasi Hasil dan Batasan
+
+Baseline menemukan sebagian dinding, tetapi belum akurat untuk penggunaan produksi. IoU dan Dice rendah karena foreground dinding sangat kecil, resolusi training 128 x 128 menghilangkan detail dinding tipis, dan training hanya 10 epoch CPU.
+
+Pixel Accuracy `0.828864` tinggi terutama karena background mendominasi. Untuk task dinding sparse, IoU, Dice, Precision, dan Recall harus menjadi metrik utama.
+
+Peningkatan realistis bila ada waktu/komputasi:
+
+1. Train lebih lama, pilih checkpoint tetap dari validation loss.
+2. Naikkan resolusi ke 256 atau 512 untuk menjaga dinding tipis.
+3. Tuning `pos_weight`, threshold inference, learning rate, dan augmentasi pada validation set saja.
+4. Jangan memakai test set untuk tuning.
+5. Tetap gunakan `binary_wall` sampai anotasi multiclass dengan class identity konsisten tersedia.
+
+## Inference CLI
+
+Prediksi satu gambar:
 
 ```bash
-source .venv/bin/activate
+.venv-py312/bin/python main.py predict \
+  --checkpoint checkpoints/best_model.pth \
+  --image dataset/raw/X/1.png \
+  --output results/predictions/sample_1_prediction.png
 ```
 
-Verify the interpreter:
+CLI mengambil ukuran input dari metadata checkpoint secara otomatis. Gunakan `--image-size` hanya bila sengaja override.
+
+Cek kesiapan integrasi:
 
 ```bash
-python --version
-which python
+.venv-py312/bin/python main.py check
 ```
 
-Expected interpreter location:
+## Evaluasi Checkpoint pada Test Set
+
+```bash
+.venv-py312/bin/python - <<'PY'
+from src.data import ClassMapping, create_dataloaders
+from src.evaluation.evaluate import evaluate_dataloader
+from src.inference.predict import load_checkpoint
+
+model, meta = load_checkpoint("checkpoints/best_model.pth", device="cpu")
+mapping = ClassMapping(meta["class_mapping"]["mode"])
+loaders = create_dataloaders(
+    class_mapping=mapping,
+    image_size=tuple(meta["image_size"]),
+    batch_size=4,
+    augment_train=False,
+)
+
+result = evaluate_dataloader(
+    model,
+    loaders["test"],
+    num_classes=2,
+    class_names=mapping.class_names,
+    color_map=mapping.color_map,
+    output_dir="results/predictions",
+    max_visualizations=5,
+    device="cpu",
+)
+print(result["summary"])
+PY
+```
+
+## Streamlit
+
+Jalankan aplikasi:
+
+```bash
+.venv-py312/bin/streamlit run app.py
+```
+
+Aplikasi mendukung:
+
+- Upload gambar denah.
+- Load checkpoint `checkpoints/best_model.pth`.
+- Predicted mask dan overlay.
+- Perbandingan dengan ground truth bila tersedia.
+- Ringkasan metrik dan status integrasi.
+
+## Pengujian
+
+Jalankan seluruh test:
+
+```bash
+.venv-py312/bin/python -m pytest tests -q
+```
+
+Verifikasi terakhir:
 
 ```text
-/path/to/floorplan-detection/.venv/bin/python
+19 passed
 ```
 
-The virtual environment should be selected as the Python interpreter in VS Code.
+## Pembagian Tugas
 
-### Dependency Management
+| Anggota | Tanggung jawab | Output utama |
+|---|---|---|
+| 1 | Data engineering | Audit, mapping, preprocessing, Dataset, DataLoader, split |
+| 2 | Model dan training | U-Net, BCE-Dice, training loop, checkpoint, history plot |
+| 3 | Inference dan aplikasi | Prediksi, metrik, evaluasi, CLI, Streamlit, dokumentasi |
 
-Dependency installation and the creation of `requirements.txt` are still pending.
+## Reproduksibilitas
 
-Do not assume that a library is installed until its import and version have been verified.
+- Random seed: `42`.
+- Split tersimpan di `dataset/splits/splits.json`.
+- Augmentasi hanya diterapkan pada train split.
+- Test split tidak dipakai untuk memilih hyperparameter.
+- Checkpoint terbaik dipilih berdasarkan validation loss.
 
----
+## Lisensi dan Dataset
 
-## 12. Development Principles
-
-1. **Implementation First:** Documentation must reflect actual repository contents.
-2. **Reproducibility:** Experiments should have documented configurations and results.
-3. **Data Integrity:** Preserve image and annotation consistency.
-4. **Modularity:** Separate data processing, model development, geometry, and estimation as implementation grows.
-5. **Resource Awareness:** Choose models and training configurations according to available hardware.
-6. **Scientific Evaluation:** Report performance only after running reproducible experiments.
-7. **Traceability:** Record dataset sources, licenses, assumptions, and material coefficients.
-8. **Incremental Development:** Complete and verify each sprint before claiming its deliverables.
-
----
-
-## 13. Project Vision
-
-The long-term vision is to transform 2D residential floor plans into structured building information that can support preliminary construction quantity estimation.
-
-The intended progression is:
-
-**Floor Plan Images → Building Element Recognition → Geometry Extraction → Quantity Takeoff → Material Estimation**
-
-The immediate priority, however, is much smaller:
-
-**Establish a reliable environment, inspect the actual dataset, and understand its annotations before implementing the first model.**
+Kode proyek mengikuti lisensi repository ini bila ditambahkan. Dataset berasal dari Kaggle; periksa lisensi dan ketentuan penggunaan pada halaman sumber sebelum redistribusi.
