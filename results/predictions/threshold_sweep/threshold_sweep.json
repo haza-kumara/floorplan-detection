@@ -1,0 +1,104 @@
+{
+  "thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "results": [
+    {
+      "threshold": 0.3,
+      "mean_iou": 0.05539718808010977,
+      "mean_dice": 0.10431883207603673,
+      "mean_precision": 0.05559698496691821,
+      "mean_recall": 0.9345159305088432,
+      "mean_f1": 0.10431882163270331,
+      "micro_iou": 0.05738423275823506
+    },
+    {
+      "threshold": 0.4,
+      "mean_iou": 0.05833271289832006,
+      "mean_dice": 0.10934271483095433,
+      "mean_precision": 0.058884130709491105,
+      "mean_recall": 0.8113411815457613,
+      "mean_f1": 0.10934270262960544,
+      "micro_iou": 0.06249941471174556
+    },
+    {
+      "threshold": 0.5,
+      "mean_iou": 0.05805304612935397,
+      "mean_dice": 0.1079358135646322,
+      "mean_precision": 0.05931420021955399,
+      "mean_recall": 0.6064525075404709,
+      "mean_f1": 0.1079357991828996,
+      "micro_iou": 0.07083094555864905
+    },
+    {
+      "threshold": 0.6,
+      "mean_iou": 0.062090098644324146,
+      "mean_dice": 0.11398263203847521,
+      "mean_precision": 0.06656401556944529,
+      "mean_recall": 0.4031320004596511,
+      "mean_f1": 0.11398261363593037,
+      "micro_iou": 0.08247623584417972
+    },
+    {
+      "threshold": 0.7,
+      "mean_iou": 0.05830899761695753,
+      "mean_dice": 0.10690315622959319,
+      "mean_precision": 0.08235341516366523,
+      "mean_recall": 0.17126869039742137,
+      "mean_f1": 0.10690312416047806,
+      "micro_iou": 0.07387508394860465
+    },
+    {
+      "threshold": 0.8,
+      "mean_iou": 0.01859321263169506,
+      "mean_dice": 0.0357888062658766,
+      "mean_precision": 0.0988159287529913,
+      "mean_recall": 0.022948412501803798,
+      "mean_f1": 0.03578878475818067,
+      "micro_iou": 0.022780050867822844
+    },
+    {
+      "threshold": 0.9,
+      "mean_iou": 0.0,
+      "mean_dice": 0.0,
+      "mean_precision": 0.0,
+      "mean_recall": 0.0,
+      "mean_f1": 0.0,
+      "micro_iou": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "mean_iou": 0.0,
+      "mean_dice": 0.0,
+      "mean_precision": 0.0,
+      "mean_recall": 0.0,
+      "mean_f1": 0.0,
+      "micro_iou": 0.0
+    }
+  ],
+  "best_threshold_by_mean_iou": 0.6,
+  "best_metrics": {
+    "threshold": 0.6,
+    "mean_iou": 0.062090098644324146,
+    "mean_dice": 0.11398263203847521,
+    "mean_precision": 0.06656401556944529,
+    "mean_recall": 0.4031320004596511,
+    "mean_f1": 0.11398261363593037,
+    "micro_iou": 0.08247623584417972
+  },
+  "run_config": {
+    "checkpoint": "checkpoints/best_model.pth",
+    "split": "val",
+    "image_size": [
+      128,
+      128
+    ]
+  }
+}

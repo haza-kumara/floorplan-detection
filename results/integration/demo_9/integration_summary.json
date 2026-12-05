@@ -1,0 +1,143 @@
+{
+  "segmentation": {
+    "torch_available": true,
+    "checkpoint_path": "checkpoints/best_model.pth",
+    "original_size": [
+      1987,
+      1943
+    ],
+    "inference_size": [
+      128,
+      128
+    ],
+    "in_channels": 3,
+    "num_output_channels": 1,
+    "threshold": 0.6,
+    "wall_pixel_count": 909730,
+    "total_pixel_count": 3860741,
+    "wall_pixel_ratio": 0.235636,
+    "mean_wall_probability": 0.348237,
+    "geometry_note": "Mask segmentasi hanya merepresentasikan area piksel 2D dinding pada gambar denah dan BUKAN luas permukaan vertikal dinding untuk perhitungan material. Modul estimasi material wajib mengekstrak panjang garis tengah/kontur dinding dikalikan skala denah dan tinggi dinding.",
+    "disclaimer": "Output U-Net bersifat probabilistik dan tidak diklaim akurat 100% pada seluruh denah. Periksa overlay/mask serta gunakan utilitas koreksi manual bila diperlukan sebelum menghitung kebutuhan material.",
+    "checkpoint_metadata": {
+      "in_channels": 3,
+      "num_classes": 1,
+      "image_size": [
+        128,
+        128
+      ],
+      "class_names": {
+        "0": "background",
+        "1": "wall"
+      },
+      "epoch": 9,
+      "val_loss": 1.5046501273200625
+    }
+  },
+  "measurement": {
+    "gross_wall_area_m2": 120.0,
+    "net_wall_area_m2": 112.0,
+    "wall_volume_m3": 13.44
+  },
+  "materials": {
+    "items": [
+      {
+        "name": "Bata merah",
+        "quantity": 8624.0,
+        "unit": "buah"
+      },
+      {
+        "name": "Semen mortar",
+        "quantity": 1232.0,
+        "unit": "kg"
+      },
+      {
+        "name": "Pasir mortar",
+        "quantity": 4.928,
+        "unit": "m3"
+      },
+      {
+        "name": "Semen plester",
+        "quantity": 1478.4,
+        "unit": "kg"
+      },
+      {
+        "name": "Pasir plester",
+        "quantity": 4.928,
+        "unit": "m3"
+      },
+      {
+        "name": "Acian",
+        "quantity": 739.2,
+        "unit": "kg"
+      },
+      {
+        "name": "Cat",
+        "quantity": 29.568,
+        "unit": "liter"
+      }
+    ]
+  },
+  "rab_summary": {
+    "total_material_cost": 18812640.0,
+    "total_cost": 18812640.0,
+    "total_items": 7,
+    "active_items": 7,
+    "volume_by_unit": {
+      "buah": 8624.0,
+      "kg": 3449.6000000000004,
+      "m3": 9.856,
+      "liter": 29.568
+    },
+    "highest_cost_material": {
+      "uraian_material": "Bata merah",
+      "jumlah_harga": 8624000.0
+    },
+    "cost_scope": "material_only"
+  },
+  "excluded_cost_components": [
+    {
+      "komponen": "Upah Tenaga Kerja",
+      "status": "Belum dihitung",
+      "included_in_total": false,
+      "keterangan": "Tidak dimasukkan ke total biaya material."
+    },
+    {
+      "komponen": "Overhead & Profit",
+      "status": "Belum dihitung",
+      "included_in_total": false,
+      "keterangan": "Tidak dimasukkan ke total biaya material."
+    },
+    {
+      "komponen": "Pajak (PPN / PPh)",
+      "status": "Belum dihitung",
+      "included_in_total": false,
+      "keterangan": "Tidak dimasukkan ke total biaya material."
+    }
+  ],
+  "assumptions": [
+    "PERHATIAN: Seluruh harga satuan awal pada database ini adalah HARGA ILUSTRATIF untuk keperluan simulasi prototype, BUKAN harga pasar aktual atau terverifikasi. Pengguna wajib menyesuaikan harga satuan sesuai lokasi, merek, dan survei pasar terbaru.",
+    "Kuantitas material berasal dari modul estimasi material terpisah atau input simulasi pengguna.",
+    "Total biaya hanya mencakup BIAYA MATERIAL; upah tenaga kerja, overhead, dan pajak belum dihitung dan tidak dimasukkan ke total.",
+    "Hasil RAB ini bersifat estimasi awal (prototype) dan tidak menggantikan perhitungan quantity surveyor profesional.",
+    "wall_type: red_brick",
+    "finish_sides: 2",
+    "waste_factor: 0.1",
+    "coefficient_set: prototype_example_not_construction_standard",
+    "wall_length_source: manual_input",
+    "Pengukuran dinding (dari modul estimasi material): gross_wall_area_m2=120.0, net_wall_area_m2=112.0, wall_volume_m3=13.44",
+    "Konversi harga satuan 'Semen mortar': Rp 70,000/sak (50 kg) -> Rp 1,400.00/kg.",
+    "Konversi harga satuan 'Semen plester': Rp 70,000/sak (50 kg) -> Rp 1,400.00/kg.",
+    "Konversi harga satuan 'Acian': Rp 90,000/sak (40 kg) -> Rp 2,250.00/kg."
+  ],
+  "disclaimers": {
+    "geometry_warning": "Mask segmentasi hanya merepresentasikan area piksel 2D dinding pada gambar denah dan BUKAN luas permukaan vertikal dinding untuk perhitungan material. Modul estimasi material wajib mengekstrak panjang garis tengah/kontur dinding dikalikan skala denah dan tinggi dinding.",
+    "accuracy_disclaimer": "Output U-Net bersifat probabilistik dan tidak diklaim akurat 100% pada seluruh denah. Periksa overlay/mask serta gunakan utilitas koreksi manual bila diperlukan sebelum menghitung kebutuhan material.",
+    "illustrative_price_disclaimer": "PERHATIAN: Seluruh harga satuan awal pada database ini adalah HARGA ILUSTRATIF untuk keperluan simulasi prototype, BUKAN harga pasar aktual atau terverifikasi. Pengguna wajib menyesuaikan harga satuan sesuai lokasi, merek, dan survei pasar terbaru."
+  },
+  "artifacts": {
+    "segmentation_png": "results\\integration\\demo_9\\segmentation.png",
+    "overlay_png": "results\\integration\\demo_9\\overlay.png",
+    "rab_csv": "results\\integration\\demo_9\\rab.csv"
+  }
+}

@@ -1,0 +1,14 @@
+﻿Nomor,Uraian Material,Volume,Satuan,Harga Satuan (Rp),Jumlah Harga (Rp)
+1,Bata merah,8624.00,buah,1000.00,8624000.00
+2,Semen mortar,1232.00,kg,1400.00,1724800.00
+3,Pasir mortar,4.93,m3,300000.00,1478400.00
+4,Semen plester,1478.40,kg,1400.00,2069760.00
+5,Pasir plester,4.93,m3,300000.00,1478400.00
+6,Acian,739.20,kg,2250.00,1663200.00
+7,Cat,29.57,liter,60000.00,1774080.00
+,TOTAL BIAYA MATERIAL,,,,18812640.00
+
+CATATAN & BATASAN
+Status Harga,Harga awal bersifat ILUSTRATIF (bukan harga pasar terverifikasi) kecuali diubah pengguna.
+Cakupan Total,"Hanya Biaya Material. Upah Tenaga Kerja, Overhead, dan Pajak BELUM dihitung dan TIDAK masuk total."
+Disclaimer,"Estimasi prototype otomatis, tidak dijamin 100% akurat terhadap kondisi lapangan."

@@ -124,14 +124,23 @@ python3.12 -m venv .venv-py312
 Jika environment dibuat dengan `uv` tanpa `pip`:
 
 ```bash
+# Linux / macOS
 uv venv .venv-py312 --python 3.12
 uv pip install --python .venv-py312/bin/python -r requirements.txt
+
+# Windows PowerShell
+uv venv .venv-py312 --python 3.12
+uv pip install --python .venv-py312\Scripts\python.exe -r requirements.txt
 ```
 
 Verifikasi:
 
 ```bash
+# Linux / macOS
 .venv-py312/bin/python -c "import torch, cv2, streamlit; print(torch.__version__)"
+
+# Windows PowerShell
+.\.venv-py312\Scripts\python.exe -c "import torch, cv2, streamlit; print(torch.__version__)"
 ```
 
 ## Dataset
@@ -197,33 +206,36 @@ Konfigurasi:
 | Device | CPU |
 | Best validation loss | 1.504650 |
 
-Evaluasi pada held-out test set, 27 gambar:
+Evaluasi pada held-out test set, 27 gambar (perbandingan threshold default `0.50` vs threshold hasil tuning pada validation set `t* = 0.60`):
 
-| Metrik | Nilai |
-|---|---:|
-| Pixel Accuracy | 0.828864 |
-| Precision | 0.043588 |
-| Recall | 0.496661 |
-| F1-Score | 0.079305 |
-| Dice Score | 0.079305 |
-| IoU | 0.042313 |
+| Metrik | Test (`t = 0.50`) | Test (`t* = 0.60`, tuned di `val`) |
+|---|---:|---:|
+| Pixel Accuracy | 0.828864 | 0.906270 |
+| Precision | 0.043588 | 0.050267 |
+| Recall | 0.496661 | 0.295000 |
+| F1-Score | 0.079305 | 0.082658 |
+| Dice Score | 0.079305 | 0.082658 |
+| Mean IoU | 0.042313 | 0.045065 |
 
-Confusion matrix pixel-level:
+Catatan validation sweep (`val`, 21 gambar): `t* = 0.60` menghasilkan `mean_iou = 0.062090`, `mean_dice = 0.113983`, dan `micro_iou = 0.082476`. Pada test set, menaikkan threshold ke `0.60` memangkas False Positive hampir setengahnya (`73.479 → 37.748` piksel), tetapi kualitas segmentasi foreground masih rendah karena baseline hanya dilatih 10 epoch pada resolusi `128 × 128` di CPU (terutama pada denah ultra-high-res seperti sampel `104`, `108`, `109`, `110`, `111`).
+
+Confusion matrix pixel-level (`t = 0.50` / `t = 0.60`):
 
 ```text
-[[361653, 73479],
- [  2226,  5010]]
+t = 0.50:                t = 0.60:
+[[361653, 73479],        [[397384, 37748],
+ [  2226,  5010]]         [  3715,  3521]]
 ```
 
 Artefak hasil:
 
 - `checkpoints/best_model.pth`
 - `results/training/training_history.png`
-- `results/predictions/evaluation_summary.json`
-- `results/predictions/per_sample_metrics.csv`
-- `results/predictions/confusion_matrix.png`
-- `results/predictions/sample_1_prediction.png`
-- `results/predictions/visualizations/`
+- `results/predictions/test_t050/` (evaluasi test `t = 0.50`)
+- `results/predictions/threshold_sweep/` (`threshold_sweep.json` & `threshold_sweep.png` pada `val`)
+- `results/predictions/test_tuned/` (evaluasi test `t = 0.60`)
+- `results/predictions/demo_9_prediction.png`
+- `results/integration/demo_9/` (`segmentation.png`, `overlay.png`, `rab.csv`, `integration_summary.json`)
 
 ## Interpretasi Hasil dan Batasan
 
@@ -258,65 +270,75 @@ Cek kesiapan integrasi:
 .venv-py312/bin/python main.py check
 ```
 
-## Evaluasi Checkpoint pada Test Set
+## Evaluasi Checkpoint, Threshold Tuning, dan Integrasi End-to-End (CLI)
+
+Evaluasi langsung pada split test (memakai `image_size` dari metadata checkpoint secara otomatis):
 
 ```bash
-.venv-py312/bin/python - <<'PY'
-from src.data import ClassMapping, create_dataloaders
-from src.evaluation.evaluate import evaluate_dataloader
-from src.inference.predict import load_checkpoint
-
-model, meta = load_checkpoint("checkpoints/best_model.pth", device="cpu")
-mapping = ClassMapping(meta["class_mapping"]["mode"])
-loaders = create_dataloaders(
-    class_mapping=mapping,
-    image_size=tuple(meta["image_size"]),
-    batch_size=4,
-    augment_train=False,
-)
-
-result = evaluate_dataloader(
-    model,
-    loaders["test"],
-    num_classes=2,
-    class_names=mapping.class_names,
-    color_map=mapping.color_map,
-    output_dir="results/predictions",
-    max_visualizations=5,
-    device="cpu",
-)
-print(result["summary"])
-PY
+python main.py evaluate \
+  --checkpoint checkpoints/best_model.pth \
+  --split test \
+  --threshold 0.5 \
+  --output-dir results/predictions/test_t050
 ```
+
+Sweep threshold probabilitas pada validation set (test set tidak pernah dipakai untuk tuning):
+
+```bash
+python main.py tune-threshold \
+  --checkpoint checkpoints/best_model.pth \
+  --split val \
+  --output-dir results/predictions/threshold_sweep
+```
+
+Integrasi penuh **Segmentasi U-Net (`src/segmentation`) → Estimasi Material Dinding Manual (`src/estimation/wall_materials.py`) → RAB Material (`src/rab`)**:
+
+```bash
+python main.py integrate \
+  --checkpoint checkpoints/best_model.pth \
+  --image dataset/raw/X/9.png \
+  --wall-length 40 --wall-height 3 --wall-thickness 0.12 \
+  --opening-area 8 --finish-sides 2 --threshold 0.6 \
+  --output-dir results/integration/demo_9
+```
+
+> **Catatan integrasi:** Panjang dinding (`--wall-length`) adalah input manual dari pengukuran denah berskala, bukan diturunkan dari luas piksel mask 2D. Seluruh harga awal di `data/material_prices.csv` bersifat **ILUSTRATIF** dan total RAB hanya mencakup **Biaya Material** (belum termasuk upah tenaga kerja, overhead, dan pajak). Dokumentasi rinci tersedia di [`docs/integration_report.md`](docs/integration_report.md) dan [`docs/rab_app.md`](docs/rab_app.md).
 
 ## Streamlit
 
 Jalankan aplikasi:
 
 ```bash
+# Linux / macOS
 .venv-py312/bin/streamlit run app.py
+
+# Windows PowerShell
+.\.venv-py312\Scripts\streamlit.exe run app.py
 ```
 
 Aplikasi mendukung:
 
-- Upload gambar denah.
-- Load checkpoint `checkpoints/best_model.pth`.
-- Predicted mask dan overlay.
-- Perbandingan dengan ground truth bila tersedia.
-- Ringkasan metrik dan status integrasi.
+- Tab **RAB & Estimasi Material**: simulasi 8 material dasar, unggah JSON estimasi, dan integrasi langsung (verifikasi overlay U-Net + form pengukuran dinding manual → konversi satuan `sak → kg` otomatis → tabel RAB 6 kolom + ekspor CSV).
+- Tab **Prediksi Denah**: upload gambar denah, load `checkpoints/best_model.pth`, predicted mask, overlay, dan unduh PNG.
+- Tab **Evaluasi dengan Ground Truth**: auto-encode mask RGB menggunakan `ClassMapping`, 6 metrik evaluasi, visualisasi 4-panel, dan confusion matrix.
+- Tab **Status Integrasi & Alur Sistem**.
 
 ## Pengujian
 
 Jalankan seluruh test:
 
 ```bash
-.venv-py312/bin/python -m pytest tests -q
+# Linux / macOS
+.venv-py312/bin/python -m pytest -q
+
+# Windows PowerShell
+.\.venv-py312\Scripts\python.exe -m pytest -q
 ```
 
 Verifikasi terakhir:
 
 ```text
-19 passed
+50 passed
 ```
 
 ## Pembagian Tugas

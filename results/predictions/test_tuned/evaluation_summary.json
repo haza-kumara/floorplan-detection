@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "num_samples": 27,
+    "task_type": "binary",
+    "num_classes": 2,
+    "pixel_accuracy": 0.9062703450465519,
+    "pixel_accuracy_std": 0.08488305859654532,
+    "precision": 0.050266560137459636,
+    "precision_std": 0.05140758699129096,
+    "recall": 0.2950001797215207,
+    "recall_std": 0.30367142857160295,
+    "f1_score": 0.08265836809943207,
+    "f1_score_std": 0.08237849028327202,
+    "iou": 0.04506453939522155,
+    "iou_std": 0.04548956703081696,
+    "dice": 0.08265838258569075,
+    "dice_std": 0.08237850110458957,
+    "confusion_matrix": [
+      [
+        397384,
+        37748
+      ],
+      [
+        3715,
+        3521
+      ]
+    ]
+  },
+  "failure_analysis": [
+    {
+      "sample_id": "104",
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "pixel_accuracy": 0.9953002929626751,
+      "diagnosis": "Kegagalan parah (misalignment, noise tinggi, atau kelas tidak terdeteksi)"
+    },
+    {
+      "sample_id": "108",
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "pixel_accuracy": 0.9931640624939382,
+      "diagnosis": "Kegagalan parah (misalignment, noise tinggi, atau kelas tidak terdeteksi)"
+    },
+    {
+      "sample_id": "109",
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "pixel_accuracy": 0.9952392578064255,
+      "diagnosis": "Kegagalan parah (misalignment, noise tinggi, atau kelas tidak terdeteksi)"
+    },
+    {
+      "sample_id": "110",
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "pixel_accuracy": 0.9953002929626751,
+      "diagnosis": "Kegagalan parah (misalignment, noise tinggi, atau kelas tidak terdeteksi)"
+    },
+    {
+      "sample_id": "111",
+      "iou": 0.0,
+      "dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "pixel_accuracy": 0.9950561523376766,
+      "diagnosis": "Kegagalan parah (misalignment, noise tinggi, atau kelas tidak terdeteksi)"
+    }
+  ],
+  "run_config": {
+    "checkpoint": "checkpoints/best_model.pth",
+    "split": "test",
+    "threshold": 0.6,
+    "image_size": [
+      128,
+      128
+    ]
+  }
+}
