@@ -10,6 +10,7 @@ Prinsip pemisahan tanggung jawab:
 from __future__ import annotations
 
 import importlib
+import importlib.util
 import json
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
@@ -59,12 +60,14 @@ def discover_external_modules(
             continue
 
     ckpt_exists = Path(checkpoint_path).exists()
+    wall_mat_available = importlib.util.find_spec("src.estimation.wall_materials") is not None
     return {
         "torch_available": TORCH_AVAILABLE,
         "inference_module_available": True,
         "unet_module_available": unet_available,
         "checkpoint_available": ckpt_exists,
         "checkpoint_path": str(checkpoint_path),
+        "wall_material_module_available": wall_mat_available,
         "material_estimator_available": material_fn is not None,
         "material_estimator_source": material_module_found,
         "material_estimator_callable": material_fn,
@@ -107,11 +110,13 @@ def parse_estimation_json(raw_json: Union[str, bytes]) -> Dict[str, Any]:
     if isinstance(data, list):
         return {"materials": data, "assumptions": [], "measurements": {}}
     if isinstance(data, dict):
+        if "materials" in data and isinstance(data["materials"], dict) and isinstance(data["materials"].get("items"), list):
+            return data
         if "materials" not in data and "items" in data:
             data = {**data, "materials": data["items"]}
         if "materials" not in data or not isinstance(data["materials"], list):
             raise ValueError(
-                "JSON estimasi material harus memiliki field list `materials` (atau `items`)."
+                "JSON estimasi material harus memiliki field list `materials` (atau `materials.items` / `items`)."
             )
         return data
     raise ValueError("Format JSON estimasi material harus berupa object atau list.")
@@ -139,8 +144,29 @@ def build_rab_items_from_estimation(
         assumptions: List[str] = []
         meta: Dict[str, Any] = {}
     elif isinstance(estimation_output, dict):
-        raw_materials = estimation_output.get("materials") or estimation_output.get("items") or []
-        assumptions = list(estimation_output.get("assumptions") or [])
+        materials_field = estimation_output.get("materials")
+        if isinstance(materials_field, dict) and isinstance(materials_field.get("items"), list):
+            raw_materials = materials_field["items"]
+        elif isinstance(materials_field, list):
+            raw_materials = materials_field
+        else:
+            raw_materials = estimation_output.get("items") or []
+
+        raw_assumptions = estimation_output.get("assumptions")
+        if isinstance(raw_assumptions, dict):
+            assumptions = [f"{k}: {v}" for k, v in raw_assumptions.items()]
+        elif isinstance(raw_assumptions, list):
+            assumptions = [str(a) for a in raw_assumptions]
+        else:
+            assumptions = []
+
+        measurement = estimation_output.get("measurement")
+        if isinstance(measurement, dict) and measurement:
+            meas_text = ", ".join(f"{k}={v}" for k, v in measurement.items())
+            assumptions.append(
+                f"Pengukuran dinding (dari modul estimasi material): {meas_text}"
+            )
+
         meta = {
             k: v
             for k, v in estimation_output.items()
@@ -176,8 +202,24 @@ def build_rab_items_from_estimation(
             unit_price = float(raw.get("unit_price", raw.get("harga_satuan", 0.0)))
             status_harga = str(raw.get("status_harga", "INPUT ESTIMASI"))
         elif db_entry is not None:
-            unit_price = db_entry.unit_price
-            status_harga = db_entry.status_harga
+            if resolved_unit.lower() == db_entry.satuan.lower():
+                unit_price = db_entry.unit_price
+                status_harga = db_entry.status_harga
+            elif resolved_unit.lower() == "kg" and db_entry.kg_per_unit is not None and db_entry.kg_per_unit > 0:
+                unit_price = db_entry.unit_price / db_entry.kg_per_unit
+                kg_label = int(db_entry.kg_per_unit) if float(db_entry.kg_per_unit).is_integer() else db_entry.kg_per_unit
+                status_harga = f"ILUSTRATIF (dikonversi dari per {db_entry.satuan} {kg_label} kg)"
+                assumptions.append(
+                    f"Konversi harga satuan '{resolved_name}': Rp {db_entry.unit_price:,.0f}/{db_entry.satuan} "
+                    f"({kg_label} kg) -> Rp {unit_price:,.2f}/kg."
+                )
+            else:
+                unit_price = 0.0
+                status_harga = "SATUAN TIDAK COCOK - ISI HARGA MANUAL"
+                assumptions.append(
+                    f"Peringatan satuan tidak cocok untuk '{resolved_name}': output estimasi memakai '{resolved_unit}', "
+                    f"sedangkan database harga memakai '{db_entry.satuan}'. Harga diset Rp 0 — isi manual."
+                )
         else:
             unit_price = 0.0
             status_harga = "BELUM DIISI"
@@ -194,6 +236,44 @@ def build_rab_items_from_estimation(
         )
 
     return rab_items, assumptions, meta
+
+
+def estimate_rab_from_wall_measurement(
+    measurement: Dict[str, Any],
+    coefficients: Optional[Dict[str, Any]] = None,
+    price_db: Optional[MaterialPriceDatabase] = None,
+    price_overrides: Optional[Dict[str, float]] = None,
+) -> Dict[str, Any]:
+    """Hitung estimasi material dinding (modul eksternal) lalu bangun RAB material.
+
+    Memanggil ``src.estimation.wall_materials.estimate_wall_materials`` tanpa
+    menulis ulang rumus estimasi material.
+    """
+    try:
+        from src.estimation.wall_materials import (
+            PrototypeCoefficients,
+            WallMeasurementInput,
+            estimate_wall_materials,
+        )
+    except ImportError as exc:
+        raise RuntimeError(
+            "Modul estimasi material `src/estimation/wall_materials.py` belum tersedia."
+        ) from exc
+
+    params = WallMeasurementInput(**measurement)
+    coeff_obj = PrototypeCoefficients(**coefficients) if coefficients is not None else None
+    estimation = estimate_wall_materials(params, coeff_obj)
+
+    rab_items, est_assumptions, _ = build_rab_items_from_estimation(
+        estimation_output=estimation,
+        price_db=price_db,
+        price_overrides=price_overrides,
+    )
+    rab_result = calculate_rab(rab_items, assumptions=est_assumptions)
+    return {
+        "estimation": estimation,
+        "rab": rab_result,
+    }
 
 
 def run_segmentation_and_material_pipeline(

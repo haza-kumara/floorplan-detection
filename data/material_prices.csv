@@ -1,9 +1,9 @@
-material_id,uraian_material,satuan,harga_satuan_ilustratif,status_harga,catatan
-bata_merah,Bata Merah,buah,1000,ILUSTRATIF,Harga contoh untuk simulasi (bukan harga pasar terverifikasi)
-bata_ringan,Bata Ringan,buah,11000,ILUSTRATIF,Harga contoh untuk simulasi (bukan harga pasar terverifikasi)
-semen,Semen,sak,70000,ILUSTRATIF,Harga contoh per sak 50 kg untuk simulasi (bukan harga pasar terverifikasi)
-pasir,Pasir,m3,300000,ILUSTRATIF,Harga contoh per m3 untuk simulasi (bukan harga pasar terverifikasi)
-mortar,Mortar,sak,95000,ILUSTRATIF,Harga contoh per sak 40 kg untuk simulasi (bukan harga pasar terverifikasi)
-bahan_plester,Bahan Plester,sak,85000,ILUSTRATIF,Harga contoh per sak 40 kg untuk simulasi (bukan harga pasar terverifikasi)
-acian,Acian,sak,90000,ILUSTRATIF,Harga contoh per sak 40 kg untuk simulasi (bukan harga pasar terverifikasi)
-cat,Cat,liter,60000,ILUSTRATIF,Harga contoh per liter untuk simulasi (bukan harga pasar terverifikasi)
+material_id,uraian_material,satuan,harga_satuan_ilustratif,status_harga,catatan,kg_per_satuan
+bata_merah,Bata Merah,buah,1000,ILUSTRATIF,Harga contoh untuk simulasi (bukan harga pasar terverifikasi),
+bata_ringan,Bata Ringan,buah,11000,ILUSTRATIF,Harga contoh untuk simulasi (bukan harga pasar terverifikasi),
+semen,Semen,sak,70000,ILUSTRATIF,Harga contoh per sak 50 kg untuk simulasi (bukan harga pasar terverifikasi),50
+pasir,Pasir,m3,300000,ILUSTRATIF,Harga contoh per m3 untuk simulasi (bukan harga pasar terverifikasi),
+mortar,Mortar,sak,95000,ILUSTRATIF,Harga contoh per sak 40 kg untuk simulasi (bukan harga pasar terverifikasi),40
+bahan_plester,Bahan Plester,sak,85000,ILUSTRATIF,Harga contoh per sak 40 kg untuk simulasi (bukan harga pasar terverifikasi),40
+acian,Acian,sak,90000,ILUSTRATIF,Harga contoh per sak 40 kg untuk simulasi (bukan harga pasar terverifikasi),40
+cat,Cat,liter,60000,ILUSTRATIF,Harga contoh per liter untuk simulasi (bukan harga pasar terverifikasi),

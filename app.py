@@ -66,6 +66,8 @@ def _check_integration_status() -> Dict[str, bool]:
         "Anggota 2 — Best Checkpoint (`checkpoints/best_model.pth`)": DEFAULT_CHECKPOINT.exists(),
         "Inference (`src/inference/predict.py`)": (root / "src/inference/predict.py").exists(),
         "Evaluation (`src/evaluation/metrics.py`)": (root / "src/evaluation/metrics.py").exists(),
+        "Segmentation Integration (`src/segmentation/integrator.py`)": (root / "src/segmentation/integrator.py").exists(),
+        "Wall Material Estimation (`src/estimation/wall_materials.py`)": (root / "src/estimation/wall_materials.py").exists(),
         "Database Harga Ilustratif (`data/material_prices.csv`)": (root / "data/material_prices.csv").exists(),
         "Kalkulator RAB (`src/rab/calculator.py`)": (root / "src/rab/calculator.py").exists(),
         "Streamlit App (`app.py`)": (root / "app.py").exists(),
@@ -283,13 +285,7 @@ def main() -> None:
             rgb_eval = load_image(Image.open(eval_img_file))
             raw_gt = np.array(Image.open(eval_mask_file))
 
-            if raw_gt.ndim == 3:
-                st.warning(
-                    "Ground Truth yang diunggah berformat RGB (3 channel). "
-                    "Konversikan terlebih dahulu menggunakan `class_mapping` tervalidasi dari Anggota 1, "
-                    "atau gunakan mask 2D grayscale/class-ID."
-                )
-            elif model is None:
+            if model is None:
                 st.info("Muat checkpoint model terlebih dahulu di sidebar untuk menjalankan evaluasi.")
             else:
                 eff_in_ch = int(model_meta.get("in_channels", in_channels or 3))
@@ -298,66 +294,86 @@ def main() -> None:
                 class_names = model_meta.get("class_names")
                 color_map = model_meta.get("color_map")
 
-                gt_mask = raw_gt.copy()
-                if eff_num_cls == 1 and gt_mask.max() > 1:
-                    gt_mask = (gt_mask > 127).astype(np.uint8)
+                gt_mask: Optional[np.ndarray] = None
+                if raw_gt.ndim == 3:
+                    try:
+                        from src.data.class_mapping import ClassMapping
 
-                pred_mask, _, _ = predict_with_details(
-                    model=model,
-                    image=rgb_eval,
-                    image_size=eff_size,
-                    in_channels=eff_in_ch,
-                    threshold=threshold,
-                    restore_original_size=True,
-                )
+                        mapping_mode = (
+                            model_meta.get("class_mapping", {}).get("mode", "binary_wall")
+                            if isinstance(model_meta.get("class_mapping"), dict)
+                            else "binary_wall"
+                        )
+                        gt_mask = ClassMapping(mode=mapping_mode).encode_mask(raw_gt[:, :, :3])
+                        st.info(
+                            f"Mask Ground Truth RGB di-encode otomatis menggunakan `ClassMapping(mode='{mapping_mode}')`."
+                        )
+                    except ImportError:
+                        st.warning(
+                            "Ground Truth berformat RGB (3 channel), tetapi `src.data.class_mapping` tidak tersedia."
+                        )
+                else:
+                    gt_mask = raw_gt.copy()
+                    if eff_num_cls == 1 and gt_mask.max() > 1:
+                        gt_mask = (gt_mask > 127).astype(np.uint8)
 
-                if pred_mask.shape != gt_mask.shape:
-                    pred_mask = cv2.resize(
-                        pred_mask.astype(np.int32),
-                        (gt_mask.shape[1], gt_mask.shape[0]),
-                        interpolation=cv2.INTER_NEAREST,
-                    ).astype(pred_mask.dtype)
-
-                metrics = calculate_metrics(
-                    prediction=pred_mask,
-                    target=gt_mask,
-                    num_classes=2 if eff_num_cls == 1 else eff_num_cls,
-                    class_names=class_names,
-                )
-
-                m1, m2, m3, m4, m5, m6 = st.columns(6)
-                m1.metric("Pixel Accuracy", f"{metrics['pixel_accuracy']:.4f}")
-                m2.metric("Precision", f"{metrics['precision']:.4f}")
-                m3.metric("Recall", f"{metrics['recall']:.4f}")
-                m4.metric("F1-Score", f"{metrics['f1_score']:.4f}")
-                m5.metric("IoU / mIoU", f"{metrics['iou']:.4f}")
-                m6.metric("Dice Score", f"{metrics['dice']:.4f}")
-
-                fig_vis = visualize_prediction(
-                    image=rgb_eval,
-                    target=gt_mask,
-                    prediction=pred_mask,
-                    class_names=class_names,
-                    color_map=color_map,
-                    alpha=overlay_alpha,
-                    title=f"IoU: {metrics['iou']:.4f} | Dice: {metrics['dice']:.4f}",
-                    show=False,
-                )
-                st.pyplot(fig_vis)
-
-                if "confusion_matrix" in metrics:
-                    st.markdown("#### Confusion Matrix")
-                    fig_cm = plot_confusion_matrix(
-                        np.asarray(metrics["confusion_matrix"]),
-                        class_names=class_names,
-                        normalize=True,
+                if gt_mask is not None:
+                    pred_mask, _, _ = predict_with_details(
+                        model=model,
+                        image=rgb_eval,
+                        image_size=eff_size,
+                        in_channels=eff_in_ch,
+                        threshold=threshold,
+                        restore_original_size=True,
                     )
-                    st.pyplot(fig_cm)
 
-                if "per_class" in metrics:
-                    st.markdown("#### Metrik Per Kelas")
-                    df_cls = pd.DataFrame.from_dict(metrics["per_class"], orient="index")
-                    st.dataframe(df_cls, use_container_width=True)
+                    if pred_mask.shape != gt_mask.shape:
+                        pred_mask = cv2.resize(
+                            pred_mask.astype(np.int32),
+                            (gt_mask.shape[1], gt_mask.shape[0]),
+                            interpolation=cv2.INTER_NEAREST,
+                        ).astype(pred_mask.dtype)
+
+                    metrics = calculate_metrics(
+                        prediction=pred_mask,
+                        target=gt_mask,
+                        num_classes=2 if eff_num_cls == 1 else eff_num_cls,
+                        class_names=class_names,
+                    )
+
+                    m1, m2, m3, m4, m5, m6 = st.columns(6)
+                    m1.metric("Pixel Accuracy", f"{metrics['pixel_accuracy']:.4f}")
+                    m2.metric("Precision", f"{metrics['precision']:.4f}")
+                    m3.metric("Recall", f"{metrics['recall']:.4f}")
+                    m4.metric("F1-Score", f"{metrics['f1_score']:.4f}")
+                    m5.metric("IoU / mIoU", f"{metrics['iou']:.4f}")
+                    m6.metric("Dice Score", f"{metrics['dice']:.4f}")
+
+                    fig_vis = visualize_prediction(
+                        image=rgb_eval,
+                        target=gt_mask,
+                        prediction=pred_mask,
+                        class_names=class_names,
+                        color_map=color_map,
+                        alpha=overlay_alpha,
+                        title=f"IoU: {metrics['iou']:.4f} | Dice: {metrics['dice']:.4f}",
+                        show=False,
+                    )
+                    st.pyplot(fig_vis)
+
+                    if "confusion_matrix" in metrics:
+                        st.markdown("#### Confusion Matrix")
+                        fig_cm = plot_confusion_matrix(
+                            np.asarray(metrics["confusion_matrix"]),
+                            class_names=class_names,
+                            normalize=True,
+                        )
+                        st.pyplot(fig_cm)
+
+                    if "per_class" in metrics:
+                        st.markdown("#### Metrik Per Kelas")
+                        df_cls = pd.DataFrame.from_dict(metrics["per_class"], orient="index")
+                        st.dataframe(df_cls, use_container_width=True)
 
     # ------------------------------------------------------------------
     # TAB 3: INTEGRATION STATUS & ARCHITECTURE

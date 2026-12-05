@@ -17,9 +17,9 @@ from .calculator import (
 from .integration import (
     build_rab_items_from_estimation,
     discover_external_modules,
+    estimate_rab_from_wall_measurement,
     get_sample_estimation_payload,
     parse_estimation_json,
-    run_segmentation_and_material_pipeline,
 )
 from .price_database import (
     DEFAULT_PRICES_PATH,
@@ -60,7 +60,12 @@ def _editor_df_to_items(df: pd.DataFrame, base_db: MaterialPriceDatabase) -> Lis
         # Deteksi apakah harga masih sama dengan harga ilustratif atau sudah diubah pengguna
         ref = base_db.get(mat_id or uraian)
         status_harga = str(row.get("Status Harga", "ILUSTRATIF") or "ILUSTRATIF")
-        if ref is not None and isinstance(price, (int, float)) and abs(float(price) - ref.unit_price) > 1e-6:
+        if (
+            ref is not None
+            and satuan.lower() == ref.satuan.lower()
+            and isinstance(price, (int, float))
+            and abs(float(price) - ref.unit_price) > 1e-6
+        ):
             status_harga = "DIUBAH PENGGUNA"
 
         items.append(
@@ -99,33 +104,34 @@ def render_rab_tab(
         options=[
             "Contoh Simulasi (8 Material Dasar)",
             "Unggah JSON Output Modul Estimasi Material",
-            "Integrasi Langsung (Segmentasi -> Estimasi Material -> RAB)",
+            "Integrasi Modul (Segmentasi U-Net + Estimasi Material Dinding)",
         ],
         horizontal=True,
     )
 
-    extra_assumptions: List[str] = []
-
     if "rab_editor_df" not in st.session_state:
         sample_payload = get_sample_estimation_payload()
-        sample_items, _, _ = build_rab_items_from_estimation(sample_payload, price_db=price_db)
+        sample_items, sample_assumptions, _ = build_rab_items_from_estimation(
+            sample_payload, price_db=price_db
+        )
         st.session_state["rab_editor_df"] = _items_to_editor_df(sample_items)
         st.session_state["rab_source_label"] = "Contoh Simulasi (8 Material Dasar)"
+        st.session_state["rab_source_assumptions"] = sample_assumptions
 
     if source_mode == "Contoh Simulasi (8 Material Dasar)":
         col_btn1, col_btn2 = st.columns([1, 3])
         if col_btn1.button("🔄 Muat Ulang Data Contoh & Harga Ilustratif"):
             sample_payload = get_sample_estimation_payload()
-            sample_items, _, _ = build_rab_items_from_estimation(sample_payload, price_db=price_db)
+            sample_items, sample_assumptions, _ = build_rab_items_from_estimation(
+                sample_payload, price_db=price_db
+            )
             st.session_state["rab_editor_df"] = _items_to_editor_df(sample_items)
             st.session_state["rab_source_label"] = "Contoh Simulasi (8 Material Dasar)"
+            st.session_state["rab_source_assumptions"] = sample_assumptions
             st.rerun()
         col_btn2.caption(
             "Menampilkan 8 material dasar (bata merah, bata ringan, semen, pasir, mortar, "
             "bahan plester, acian, cat) dengan kuantitas contoh dan harga awal ilustratif."
-        )
-        extra_assumptions.append(
-            "Data kuantitas saat ini berasal dari contoh simulasi untuk uji coba antarmuka RAB."
         )
 
     elif source_mode == "Unggah JSON Output Modul Estimasi Material":
@@ -153,60 +159,128 @@ def render_rab_tab(
                 )
                 st.session_state["rab_editor_df"] = _items_to_editor_df(parsed_items)
                 st.session_state["rab_source_label"] = f"JSON: {uploaded_json.name}"
-                extra_assumptions.extend(parsed_assumptions)
+                st.session_state["rab_source_assumptions"] = parsed_assumptions
                 st.success(f"Berhasil memuat {len(parsed_items)} item material dari `{uploaded_json.name}`.")
             except Exception as exc:
                 st.error(f"Gagal membaca JSON estimasi material: {exc}")
 
     else:
-        st.info(
-            "Mode ini menghubungkan hasil segmentasi (`src/inference/predict.py`) ke "
-            "modul estimasi material eksternal (`estimate_materials(pred_mask)`) lalu ke kalkulator RAB."
-        )
+        try:
+            from src.segmentation import GEOMETRY_WARNING, predict_floorplan
+            seg_module_ready = True
+        except ImportError:
+            GEOMETRY_WARNING = (
+                "Mask segmentasi adalah proyeksi 2D dari atas dan BUKAN luas permukaan vertikal dinding. "
+                "Panjang dinding wajib diukur manual dari denah berskala."
+            )
+            predict_floorplan = None  # type: ignore[assignment]
+            seg_module_ready = False
+
+        st.info(GEOMETRY_WARNING)
+
         c_s1, c_s2 = st.columns(2)
         c_s1.write(
-            f"- **Model & Checkpoint:** {'✅ Siap' if model is not None else '⏳ Belum dimuat'}"
+            f"- **Segmentasi U-Net (`src/segmentation` + checkpoint):** "
+            f"{'✅ Siap' if (seg_module_ready and (model is not None or ext_status['checkpoint_available'])) else '⏳ Belum siap'}"
         )
         c_s2.write(
-            f"- **Modul Estimasi Material Eksternal:** "
-            f"{'✅ ' + str(ext_status['material_estimator_source']) if ext_status['material_estimator_available'] else '⏳ Belum tersedia di repo'}"
+            f"- **Modul Estimasi Material (`src/estimation/wall_materials.py`):** "
+            f"{'✅ Siap' if ext_status.get('wall_material_module_available') else '⏳ Belum tersedia'}"
         )
 
-        if model is not None and ext_status["material_estimator_available"]:
-            pipe_img = st.file_uploader(
-                "Unggah gambar denah 2D untuk pipeline penuh",
-                type=["png", "jpg", "jpeg"],
-                key="rab_pipeline_img",
-            )
-            if pipe_img is not None and st.button("▶️ Jalankan Pipeline Segmentasi → Material → RAB"):
+        # Bagian A: Verifikasi visual opsional via U-Net
+        pipe_img = st.file_uploader(
+            "Opsional: Unggah gambar denah 2D untuk inspeksi overlay segmentasi dinding U-Net",
+            type=["png", "jpg", "jpeg"],
+            key="rab_pipeline_img",
+        )
+        if pipe_img is not None and predict_floorplan is not None:
+            if model is not None or ext_status["checkpoint_available"]:
                 try:
-                    eff_in_ch = int((model_meta or {}).get("in_channels", 3))
-                    eff_size = (
-                        tuple(model_meta["image_size"])
-                        if model_meta and "image_size" in model_meta
-                        else (image_size, image_size)
-                    )
-                    pipe_res = run_segmentation_and_material_pipeline(
-                        image=Image.open(pipe_img),
-                        material_estimator=ext_status["material_estimator_callable"],
+                    seg_out = predict_floorplan(
+                        Image.open(pipe_img),
+                        checkpoint_path=checkpoint_path,
                         model=model,
-                        price_db=price_db,
-                        image_size=eff_size,
-                        in_channels=eff_in_ch,
                         threshold=threshold,
+                        generate_visualization=False,
                     )
-                    st.session_state["rab_editor_df"] = _items_to_editor_df(
-                        pipe_res["rab"]["items"]
+                    seg_meta = seg_out["metadata"]
+                    c_img1, c_img2 = st.columns([2, 1])
+                    c_img1.image(
+                        seg_out["overlay"],
+                        caption="Overlay Segmentasi Dinding U-Net (Verifikasi Visual Saja)",
+                        use_container_width=True,
                     )
-                    st.session_state["rab_source_label"] = f"Pipeline: {pipe_img.name}"
-                    st.success("Pipeline berhasil dijalankan dan tabel RAB diperbarui.")
+                    c_img2.metric(
+                        "Rasio Piksel Dinding 2D",
+                        f"{float(seg_meta.get('wall_pixel_ratio', 0.0)) * 100:.2f}%",
+                    )
+                    c_img2.caption(
+                        "Hanya statistik inspeksi visual 2D. Panjang dinding di bawah ini tetap wajib "
+                        "diukur manual dari denah berskala."
+                    )
                 except Exception as exc:
-                    st.error(f"Gagal menjalankan pipeline terintegrasi: {exc}")
-        else:
-            st.caption(
-                "Gunakan mode *Contoh Simulasi* atau *Unggah JSON* sambil menunggu modul "
-                "estimasi material eksternal dan checkpoint U-Net terintegrasi."
+                    st.warning(f"Inspeksi visual segmentasi tidak dapat dijalankan: {exc}")
+            else:
+                st.warning("Checkpoint U-Net belum tersedia untuk inspeksi visual.")
+
+        # Bagian B: Input pengukuran manual dinding -> estimate_wall_materials -> RAB
+        st.markdown("#### Parameter Pengukuran Dinding Manual (Bata Merah)")
+        st.caption(
+            "Panjang dinding total wajib diukur manual dari denah berskala, bukan diturunkan dari luas piksel mask."
+        )
+        with st.form("rab_wall_measurement_form"):
+            fc1, fc2, fc3 = st.columns(3)
+            wall_length = fc1.number_input(
+                "Panjang Dinding Total (m)", min_value=0.1, value=40.0, step=1.0
             )
+            wall_height = fc2.number_input(
+                "Tinggi Dinding (m)", min_value=0.1, value=3.0, step=0.1
+            )
+            wall_thickness = fc3.number_input(
+                "Tebal Dinding (m)", min_value=0.05, value=0.12, step=0.01
+            )
+            fc4, fc5, fc6 = st.columns(3)
+            opening_area = fc4.number_input(
+                "Total Luas Bukaan Pintu/Jendela (m²)", min_value=0.0, value=0.0, step=0.5
+            )
+            finish_sides = fc5.selectbox("Jumlah Sisi Finishing", options=[2, 1, 0], index=0)
+            waste_factor = fc6.slider(
+                "Waste Factor", min_value=0.0, max_value=0.5, value=0.10, step=0.01
+            )
+            submitted = st.form_submit_button("🧮 Hitung Estimasi Material & Perbarui RAB")
+
+        if submitted:
+            try:
+                est_bundle = estimate_rab_from_wall_measurement(
+                    measurement={
+                        "total_wall_length_m": float(wall_length),
+                        "wall_height_m": float(wall_height),
+                        "wall_thickness_m": float(wall_thickness),
+                        "opening_area_m2": float(opening_area),
+                        "wall_type": "red_brick",
+                        "finish_sides": int(finish_sides),
+                    },
+                    coefficients={"waste_factor": float(waste_factor)},
+                    price_db=price_db,
+                )
+                meas = est_bundle["estimation"]["measurement"]
+                st.session_state["rab_editor_df"] = _items_to_editor_df(est_bundle["rab"]["items"])
+                st.session_state["rab_source_label"] = "Integrasi Modul Estimasi Material Dinding"
+                st.session_state["rab_source_assumptions"] = est_bundle["rab"]["assumptions"]
+                st.session_state["rab_last_measurement"] = meas
+                st.success("Estimasi material berhasil dihitung dan tabel RAB diperbarui.")
+            except (ValueError, RuntimeError) as exc:
+                st.error(f"Gagal menghitung estimasi material: {exc}")
+
+        if "rab_last_measurement" in st.session_state:
+            lm = st.session_state["rab_last_measurement"]
+            mc1, mc2, mc3 = st.columns(3)
+            mc1.metric("Luas Dinding Bruto", f"{lm['gross_wall_area_m2']:.2f} m²")
+            mc2.metric("Luas Dinding Bersih", f"{lm['net_wall_area_m2']:.2f} m²")
+            mc3.metric("Volume Dinding", f"{lm['wall_volume_m3']:.2f} m³")
+
+    extra_assumptions: List[str] = list(st.session_state.get("rab_source_assumptions", []))
 
     # ------------------------------------------------------------------
     # 2. Editor Harga Satuan & Kuantitas Material (Editable)

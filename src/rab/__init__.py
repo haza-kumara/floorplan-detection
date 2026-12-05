@@ -13,6 +13,7 @@ from .calculator import (
 from .integration import (
     build_rab_items_from_estimation,
     discover_external_modules,
+    estimate_rab_from_wall_measurement,
     get_sample_estimation_payload,
     parse_estimation_json,
     run_segmentation_and_material_pipeline,
@@ -35,6 +36,7 @@ __all__ = [
     "build_rab_items_from_estimation",
     "calculate_rab",
     "discover_external_modules",
+    "estimate_rab_from_wall_measurement",
     "export_rab_to_csv",
     "format_rupiah",
     "get_sample_estimation_payload",
