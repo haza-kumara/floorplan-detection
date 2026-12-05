@@ -10,7 +10,8 @@ Designed for Anggota 3 (Inference, Evaluation, Application & Documentation):
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PosixPath, WindowsPath
+import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import cv2
@@ -113,7 +114,17 @@ def load_checkpoint(
         )
 
     resolved_device = _resolve_device(device)
-    raw_ckpt = torch.load(ckpt_path, map_location=resolved_device, weights_only=False)
+    if os.name == "nt":
+        import pathlib
+
+        orig_posix = pathlib.PosixPath
+        pathlib.PosixPath = WindowsPath  # type: ignore[misc]
+        try:
+            raw_ckpt = torch.load(ckpt_path, map_location=resolved_device, weights_only=False)
+        finally:
+            pathlib.PosixPath = orig_posix  # type: ignore[misc]
+    else:
+        raw_ckpt = torch.load(ckpt_path, map_location=resolved_device, weights_only=False)
 
     metadata: Dict[str, Any] = {}
     if isinstance(raw_ckpt, dict) and (
@@ -157,6 +168,15 @@ def load_checkpoint(
     return model, metadata
 
 
+def _pil_to_rgb_white(img: Image.Image) -> np.ndarray:
+    """Convert PIL image to uint8 RGB, compositing transparent images on white."""
+    if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+        rgba = img.convert("RGBA")
+        bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+        return np.array(Image.alpha_composite(bg, rgba).convert("RGB"), dtype=np.uint8)
+    return np.array(img.convert("RGB"), dtype=np.uint8)
+
+
 def load_image(image: ImageInput) -> np.ndarray:
     """Load an image from path, PIL Image, or NumPy array as uint8 RGB ``(H, W, 3)``."""
     if isinstance(image, (str, Path)):
@@ -164,17 +184,24 @@ def load_image(image: ImageInput) -> np.ndarray:
         if not path.exists():
             raise FileNotFoundError(f"Gambar tidak ditemukan: {path}")
         with Image.open(path) as img:
-            return np.array(img.convert("RGB"), dtype=np.uint8)
+            return _pil_to_rgb_white(img)
 
     if isinstance(image, Image.Image):
-        return np.array(image.convert("RGB"), dtype=np.uint8)
+        return _pil_to_rgb_white(image)
 
     if isinstance(image, np.ndarray):
         arr = image.copy()
         if arr.ndim == 2:
             arr = np.stack([arr, arr, arr], axis=-1)
         elif arr.ndim == 3 and arr.shape[2] == 4:
-            arr = arr[:, :, :3]
+            if np.issubdtype(arr.dtype, np.floating) and (float(arr.max()) if arr.size > 0 else 1.0) <= 1.0:
+                rgb_f = arr[:, :, :3].astype(np.float32) * 255.0
+                alpha = np.clip(arr[:, :, 3:4].astype(np.float32), 0.0, 1.0)
+            else:
+                rgb_f = arr[:, :, :3].astype(np.float32)
+                alpha = np.clip(arr[:, :, 3:4].astype(np.float32) / 255.0, 0.0, 1.0)
+            composited = rgb_f * alpha + 255.0 * (1.0 - alpha)
+            return np.clip(np.round(composited), 0, 255).astype(np.uint8)
         elif arr.ndim == 3 and arr.shape[2] == 1:
             arr = np.repeat(arr, 3, axis=-1)
         elif arr.ndim != 3 or arr.shape[2] != 3:
