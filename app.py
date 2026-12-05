@@ -30,6 +30,7 @@ from src.inference.predict import (
     predict_with_details,
     visualize_prediction,
 )
+from src.rab.ui import render_rab_tab
 
 DEFAULT_CHECKPOINT = Path("checkpoints/best_model.pth")
 
@@ -63,9 +64,11 @@ def _check_integration_status() -> Dict[str, bool]:
         "Anggota 2 — Arsitektur U-Net (`src/models/unet.py`)": (root / "src/models/unet.py").exists(),
         "Anggota 2 — Training Script (`src/training/train.py`)": (root / "src/training/train.py").exists(),
         "Anggota 2 — Best Checkpoint (`checkpoints/best_model.pth`)": DEFAULT_CHECKPOINT.exists(),
-        "Anggota 3 — Inference (`src/inference/predict.py`)": (root / "src/inference/predict.py").exists(),
-        "Anggota 3 — Evaluation (`src/evaluation/metrics.py`)": (root / "src/evaluation/metrics.py").exists(),
-        "Anggota 3 — Streamlit App (`app.py`)": (root / "app.py").exists(),
+        "Inference (`src/inference/predict.py`)": (root / "src/inference/predict.py").exists(),
+        "Evaluation (`src/evaluation/metrics.py`)": (root / "src/evaluation/metrics.py").exists(),
+        "Database Harga Ilustratif (`data/material_prices.csv`)": (root / "data/material_prices.csv").exists(),
+        "Kalkulator RAB (`src/rab/calculator.py`)": (root / "src/rab/calculator.py").exists(),
+        "Streamlit App (`app.py`)": (root / "app.py").exists(),
     }
 
 
@@ -153,13 +156,26 @@ def main() -> None:
             except Exception as exc:
                 st.error(f"Gagal memuat checkpoint: {exc}")
 
-    tab_predict, tab_eval, tab_status = st.tabs(
+    tab_rab, tab_predict, tab_eval, tab_status = st.tabs(
         [
+            "💰 RAB & Estimasi Material",
             "🔍 Prediksi Denah",
             "📊 Evaluasi dengan Ground Truth",
             "🧩 Status Integrasi & Alur Sistem",
         ]
     )
+
+    # ------------------------------------------------------------------
+    # TAB 0: RAB & ESTIMASI MATERIAL
+    # ------------------------------------------------------------------
+    with tab_rab:
+        render_rab_tab(
+            model=model,
+            model_meta=model_meta,
+            checkpoint_path=str(ckpt_path),
+            image_size=image_size_val,
+            threshold=threshold,
+        )
 
     # ------------------------------------------------------------------
     # TAB 1: INFERENCE
