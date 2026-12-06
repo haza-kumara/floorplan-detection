@@ -56,8 +56,8 @@ floorplan-detection/
 Jalankan dari root proyek:
 
 ```bash
-.venv-py312/bin/python -m pip install -r requirements.txt
-.venv-py312/bin/python -m streamlit run app.py
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
 Buka `http://localhost:8501`. Tombol **Analisis denah** langsung memakai `dataset/raw/X/1.png`; upload gambar sendiri bila diperlukan, lalu isi kalibrasi pixel dan meter dari ukuran referensi pada denah.
